@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/pushimo/pushimo.php" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="7b020bb5fbe592e851add8653333de56">
+        <source>Pushimo: Push Notifications</source>
+        <target>Pushimo: notificaciones push</target>
+      </trans-unit>
+      <trans-unit id="89bf29a0cde14263c5f42722a1e458c1">
+        <source>Get a push notification on your phone for new orders, payments, customers and low stock.</source>
+        <target>Recibe una notificación push en tu teléfono con los nuevos pedidos, pagos, clientes y existencias bajas.</target>
+      </trans-unit>
+      <trans-unit id="0aeadfaba0fff5338b9506144c35f09a">
+        <source>Uninstall Pushimo? Your settings and the notification history of this shop will be deleted.</source>
+        <target>¿Desinstalar Pushimo? Se eliminarán tus ajustes y el historial de notificaciones de esta tienda.</target>
+      </trans-unit>
+      <trans-unit id="f92f2f147c82c9374cf5a09d908d0419">
+        <source>Pushimo needs PHP 8.1 or newer. This server runs PHP %version%.</source>
+        <target>Pushimo necesita PHP 8.1 o posterior. Este servidor usa PHP %version%.</target>
+      </trans-unit>
+      <trans-unit id="04fe1335bc1ca8132461b5f30ce19831">
+        <source>Some files of the module are missing. Please download pushimo.zip again from its releases page.</source>
+        <target>Faltan archivos del módulo. Descarga de nuevo pushimo.zip desde su página de descargas.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/src/DailySummary.php" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="de629c8730be26768a8ff9b560b9b099">
+        <source>Yesterday: 1 paid order</source>
+        <target>Ayer: 1 pedido pagado</target>
+      </trans-unit>
+      <trans-unit id="158ea43c69be6f20ac8cdb7fbfe2b43a">
+        <source>Yesterday: %count% paid orders</source>
+        <target>Ayer: %count% pedidos pagados</target>
+      </trans-unit>
+      <trans-unit id="39bfb85c54cb0ab200275a6e8a55ccd0">
+        <source>Sales: %total%</source>
+        <target>Ventas: %total%</target>
+      </trans-unit>
+      <trans-unit id="aa7ece12d9897d1c77a7afa917f90340">
+        <source>New customers: %count%</source>
+        <target>Clientes nuevos: %count%</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/src/Admin/View.php" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="49cb2d17d9f99483000bec51b5517e59">
+        <source>Test notification</source>
+        <target>Notificación de prueba</target>
+      </trans-unit>
+      <trans-unit id="2e804fd97d3ddfe6c48141a5a2da70cd">
+        <source>This is your User Key. It links your phone in the Pushimo app. Paste an API key here: it starts with pak_live_.</source>
+        <target>Esta es tu User Key. Sirve para vincular tu teléfono en la aplicación Pushimo. Pega aquí una clave API: empieza por pak_live_.</target>
+      </trans-unit>
+      <trans-unit id="b1cfe9c127057734f7c287c05ca51cf6">
+        <source>This does not look like an API key. It starts with pak_live_ and you can copy it from your Pushimo dashboard.</source>
+        <target>Esto no parece una clave API. Empieza por pak_live_ y puedes copiarla desde tu panel de Pushimo.</target>
+      </trans-unit>
+      <trans-unit id="d1bd97ad3059fc405d8a286a4e49c95a">
+        <source>Pushimo does not accept this API key any more. Connect again to resume notifications. Your settings are kept.</source>
+        <target>Pushimo ya no acepta esta clave API. Conéctate de nuevo para reanudar las notificaciones. Tus ajustes se conservan.</target>
+      </trans-unit>
+      <trans-unit id="7358a55333dee75c5144debacd97bf58">
+        <source>The saved key cannot be read, often because the shop was moved to another server. Connect again. Your settings are kept.</source>
+        <target>No se puede leer la clave guardada, normalmente porque la tienda cambió de servidor. Conéctate de nuevo. Tus ajustes se conservan.</target>
+      </trans-unit>
+      <trans-unit id="a4502a2c607de0033fc798d5a9c0db2b">
+        <source>This Pushimo account is locked. Please contact Pushimo support.</source>
+        <target>Esta cuenta de Pushimo está bloqueada. Contacta con el soporte de Pushimo.</target>
+      </trans-unit>
+      <trans-unit id="737872e605911a31912fcfa936931b64">
+        <source>You have reached the monthly limit of your Pushimo plan. Notifications start again when it resets, or right after an upgrade.</source>
+        <target>Has alcanzado el límite mensual de tu plan de Pushimo. Las notificaciones vuelven cuando se reinicie, o en cuanto mejores tu plan.</target>
+      </trans-unit>
+      <trans-unit id="d674c24b3ca3d17a37ff21a3522ba3d9">
+        <source>Your Pushimo plan has no free API key left. Delete an old key in your Pushimo dashboard, then connect again.</source>
+        <target>Tu plan de Pushimo no tiene más claves API libres. Elimina una clave antigua en tu panel de Pushimo y conéctate de nuevo.</target>
+      </trans-unit>
+      <trans-unit id="2f292f8880bc70fefd61360fb6d63a33">
+        <source>The connection was canceled. Nothing was changed.</source>
+        <target>La conexión se canceló. No ha cambiado nada.</target>
+      </trans-unit>
+      <trans-unit id="0285475750b745eebd5f8059ef930b5b">
+        <source>This connection request has expired. Please click Connect to Pushimo again.</source>
+        <target>Esta solicitud de conexión ha caducado. Haz clic de nuevo en Conectar con Pushimo.</target>
+      </trans-unit>
+      <trans-unit id="82f38c303390572f4638b237f138aa48">
+        <source>Too many attempts. Please wait a minute and try again.</source>
+        <target>Demasiados intentos. Espera un minuto e inténtalo de nuevo.</target>
+      </trans-unit>
+      <trans-unit id="31fb7038be14c3e174ea7c9809f42d44">
+        <source>Your server could not reach Pushimo. Check its internet connection or firewall and try again.</source>
+        <target>Tu servidor no pudo contactar con Pushimo. Revisa su conexión a internet o su cortafuegos e inténtalo de nuevo.</target>
+      </trans-unit>
+      <trans-unit id="4093ff1e667a7cb82888c70716794aca">
+        <source>This shop uses the connection of all your shops. Choose "All shops" at the top of the page to disconnect.</source>
+        <target>Esta tienda usa la conexión de todas tus tiendas. Elige "Todas las tiendas" en la parte superior de la página para desconectar.</target>
+      </trans-unit>
+      <trans-unit id="832edd2e6513e31a9290822abfe93666">
+        <source>This shop was not connected.</source>
+        <target>Esta tienda no estaba conectada.</target>
+      </trans-unit>
+      <trans-unit id="aefc084b636247cdebc37c5fb2db5fcd">
+        <source>Not sent within 24 hours.</source>
+        <target>No se envió en 24 horas.</target>
+      </trans-unit>
+      <trans-unit id="dbdd1d2c0570d1985e5b582397db8848">
+        <source>Pushimo could not complete the request (%code%). Please try again.</source>
+        <target>Pushimo no pudo completar la solicitud (%code%). Inténtalo de nuevo.</target>
+      </trans-unit>
+      <trans-unit id="4c9120f1a5947445c0e9620254ceb30b">
+        <source>New order</source>
+        <target>Nuevo pedido</target>
+      </trans-unit>
+      <trans-unit id="820f21727944e16bbd6473a54d4088c3">
+        <source>A customer places an order.</source>
+        <target>Un cliente hace un pedido.</target>
+      </trans-unit>
+      <trans-unit id="5ac69d5fef49cbb623600e53de1aabc9">
+        <source>Payment problem</source>
+        <target>Problema de pago</target>
+      </trans-unit>
+      <trans-unit id="3a2a66d28bfc618c53b72c0bdf7134d1">
+        <source>The payment of an order fails.</source>
+        <target>Falla el pago de un pedido.</target>
+      </trans-unit>
+      <trans-unit id="82dac591dcd0307fb98e07dd6b14b5d4">
+        <source>Order status change</source>
+        <target>Cambio de estado del pedido</target>
+      </trans-unit>
+      <trans-unit id="cfdf06d6b80f8548174ea286068b9b27">
+        <source>An order moves to one of the statuses you choose.</source>
+        <target>Un pedido pasa a uno de los estados que elijas.</target>
+      </trans-unit>
+      <trans-unit id="76f0ed934de85cc7131910b32ede7714">
+        <source>Refund</source>
+        <target>Reembolso</target>
+      </trans-unit>
+      <trans-unit id="dccdc3be5127674c3ce794b5734c16a3">
+        <source>A full or partial refund is created.</source>
+        <target>Se crea un reembolso total o parcial.</target>
+      </trans-unit>
+      <trans-unit id="de98d62092badc8ea152aaec99f60d09">
+        <source>Return request</source>
+        <target>Solicitud de devolución</target>
+      </trans-unit>
+      <trans-unit id="6ac480ef9882da107fed8a35588b4c09">
+        <source>A customer asks to return a product.</source>
+        <target>Un cliente pide devolver un producto.</target>
+      </trans-unit>
+      <trans-unit id="d8165ec099ad89c083692dae84567e87">
+        <source>New customer</source>
+        <target>Nuevo cliente</target>
+      </trans-unit>
+      <trans-unit id="28ed4d8fcedb2e509dddaf9eb37920f0">
+        <source>A customer creates an account.</source>
+        <target>Un cliente crea una cuenta.</target>
+      </trans-unit>
+      <trans-unit id="682cebb3ab990c44d9ab925002436216">
+        <source>Customer message</source>
+        <target>Mensaje de cliente</target>
+      </trans-unit>
+      <trans-unit id="55fbf740bbbdce40aa401c44d424e97a">
+        <source>A customer writes through the contact form or about an order.</source>
+        <target>Un cliente escribe desde el formulario de contacto o sobre un pedido.</target>
+      </trans-unit>
+      <trans-unit id="a097c5383eef4f41b08b92b69f1c245d">
+        <source>Newsletter sign-up</source>
+        <target>Suscripción al boletín</target>
+      </trans-unit>
+      <trans-unit id="08dec1d3b1b94ed9b8e22d8b3e4a7ce1">
+        <source>Someone subscribes to your newsletter.</source>
+        <target>Alguien se suscribe a tu boletín.</target>
+      </trans-unit>
+      <trans-unit id="b55197a49e8c4cd8c314bc2aa39d6feb">
+        <source>Out of stock</source>
+        <target>Sin existencias</target>
+      </trans-unit>
+      <trans-unit id="007941b908ed32442cdbd8d1db78d709">
+        <source>A product or combination sells out.</source>
+        <target>Se agota un producto o una combinación.</target>
+      </trans-unit>
+      <trans-unit id="7e2525a11bd12b7925456dae1e15ccc3">
+        <source>Low stock</source>
+        <target>Existencias bajas</target>
+      </trans-unit>
+      <trans-unit id="e6472ebf1859ed6b4297a95d2950d343">
+        <source>A product or combination is almost sold out.</source>
+        <target>Un producto o una combinación está casi agotado.</target>
+      </trans-unit>
+      <trans-unit id="f971b3a2cc583b475332380649a4fa05">
+        <source>Daily summary</source>
+        <target>Resumen diario</target>
+      </trans-unit>
+      <trans-unit id="d3f0044519be4d737572c05e6bf10dbe">
+        <source>Paid orders, sales and new customers of the day before.</source>
+        <target>Pedidos pagados, ventas y clientes nuevos del día anterior.</target>
+      </trans-unit>
+      <trans-unit id="7442e29d7d53e549b78d93c46b8cdcfc">
+        <source>Orders</source>
+        <target>Pedidos</target>
+      </trans-unit>
+      <trans-unit id="e6d0e1c8fc6a4fcf47869df87e04cd88">
+        <source>Customers</source>
+        <target>Clientes</target>
+      </trans-unit>
+      <trans-unit id="27ce7f8b5623b2e2df568d64cf051607">
+        <source>Stock</source>
+        <target>Existencias</target>
+      </trans-unit>
+      <trans-unit id="c91c7b93c28cd18741b71f727ee81ee3">
+        <source>Reports</source>
+        <target>Informes</target>
+      </trans-unit>
+      <trans-unit id="23906dec03016f32e5da2f2c5f3cd334">
+        <source>No phone linked</source>
+        <target>Ningún teléfono vinculado</target>
+      </trans-unit>
+      <trans-unit id="02cbcd058eadff5ac352a0f3e21a4b79">
+        <source>1 device</source>
+        <target>1 dispositivo</target>
+      </trans-unit>
+      <trans-unit id="e036db6b6e3c761198a3078d44b36cfa">
+        <source>%count% devices</source>
+        <target>%count% dispositivos</target>
+      </trans-unit>
+      <trans-unit id="2ff9201530ff8985fa3e188044be8634">
+        <source>Quiet hours, until %time%</source>
+        <target>Horas de silencio, hasta las %time%</target>
+      </trans-unit>
+      <trans-unit id="d4e3dcda546e1620f93e0b63cffa08db">
+        <source>Sending now</source>
+        <target>Enviando ahora</target>
+      </trans-unit>
+      <trans-unit id="31150c6abbc4830d01e9a744114fa1f3">
+        <source>Next try at %time%</source>
+        <target>Próximo intento a las %time%</target>
+      </trans-unit>
+      <trans-unit id="804ccd6219996d12eda865d1c0707423">
+        <source>All shops</source>
+        <target>Todas las tiendas</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/src/Event/Listener.php" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="01a4e566f05d93144b7ea0d1589f17b7">
+        <source>New order #%id%: %total%</source>
+        <target>Nuevo pedido n.º %id%: %total%</target>
+      </trans-unit>
+      <trans-unit id="7e0eb131cbb6280fe2b38edf92a3bcc5">
+        <source>1 item</source>
+        <target>1 artículo</target>
+      </trans-unit>
+      <trans-unit id="ca96f27e7d3e3b67b5d1f43a54296466">
+        <source>%count% items</source>
+        <target>%count% artículos</target>
+      </trans-unit>
+      <trans-unit id="618312c2656251fce2a3fdd9e92493dc">
+        <source>Order #%id%: %status%</source>
+        <target>Pedido n.º %id%: %status%</target>
+      </trans-unit>
+      <trans-unit id="b0fe4c30c34a63f5af823f10e8ccc372">
+        <source>Refund on order #%id%: %total%</source>
+        <target>Reembolso del pedido n.º %id%: %total%</target>
+      </trans-unit>
+      <trans-unit id="849e1eb548701c76b5279170c284f8fd">
+        <source>Return requested for order #%id%</source>
+        <target>Devolución solicitada del pedido n.º %id%</target>
+      </trans-unit>
+      <trans-unit id="b04ff6881d34acca21a7c1a3eed711f6">
+        <source>New customer account</source>
+        <target>Nueva cuenta de cliente</target>
+      </trans-unit>
+      <trans-unit id="56450ac4351a61f2e99327b480fb5cd2">
+        <source>A customer created an account in your shop.</source>
+        <target>Un cliente creó una cuenta en tu tienda.</target>
+      </trans-unit>
+      <trans-unit id="f4dafbf42bed1d91f5a09ea7065b1bf7">
+        <source>New message about order #%id%</source>
+        <target>Nuevo mensaje sobre el pedido n.º %id%</target>
+      </trans-unit>
+      <trans-unit id="b19c7f8c2aec36f3b5afab1fd7d177bb">
+        <source>New customer message</source>
+        <target>Nuevo mensaje de cliente</target>
+      </trans-unit>
+      <trans-unit id="6ff69067b28e49c351e6f85a383597f8">
+        <source>Open Customer service in your back office to read it.</source>
+        <target>Abre Servicio al cliente en tu back office para leerlo.</target>
+      </trans-unit>
+      <trans-unit id="8f52d9382faae9157805a02746a64731">
+        <source>New newsletter subscriber</source>
+        <target>Nuevo suscriptor del boletín</target>
+      </trans-unit>
+      <trans-unit id="a8cfa1bf0f3eae2810ec9921a75b0a6d">
+        <source>Out of stock: %product%</source>
+        <target>Sin existencias: %product%</target>
+      </trans-unit>
+      <trans-unit id="281af39a122501226f8ed7496740a711">
+        <source>Low stock: %product%</source>
+        <target>Existencias bajas: %product%</target>
+      </trans-unit>
+      <trans-unit id="9968d6be7c37dc25bb8e7ead721e2612">
+        <source>%count% left</source>
+        <target>Quedan %count%</target>
+      </trans-unit>
+      <trans-unit id="26e0776232b974430e9b618a64d033fd">
+        <source>Payment problem on order #%id%</source>
+        <target>Problema de pago en el pedido n.º %id%</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/src/Event/Notifier.php" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="8d32a60848c5e2fc1b0832a1cc93d3c7">
+        <source>%count% more alerts of the same kind</source>
+        <target>%count% alertas más del mismo tipo</target>
+      </trans-unit>
+      <trans-unit id="9f6e6f2c6a734a37f529450aeafd2cea">
+        <source>Latest: %title%</source>
+        <target>Última: %title%</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/controllers/admin/AdminPushimoController.php" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="b574d6ef32f8436a041714e25659e755">
+        <source>Pushimo dashboard</source>
+        <target>Panel de Pushimo</target>
+      </trans-unit>
+      <trans-unit id="c6ace71758ae573b3a8829c920de2ce3">
+        <source>Test from %shop%</source>
+        <target>Prueba de %shop%</target>
+      </trans-unit>
+      <trans-unit id="3c6e0165a26837634b3968711b10a212">
+        <source>Your shop is connected. New orders will appear here.</source>
+        <target>Tu tienda está conectada. Los nuevos pedidos aparecerán aquí.</target>
+      </trans-unit>
+      <trans-unit id="d7cfe9de4d0bf4047fe12a06a734bbbb">
+        <source>Pushimo works, but no phone is linked yet. Install the Pushimo app and enter your User Key in it.</source>
+        <target>Pushimo funciona, pero aún no hay ningún teléfono vinculado. Instala la aplicación Pushimo e introduce en ella tu User Key.</target>
+      </trans-unit>
+      <trans-unit id="3b1a3aabad358f82ea94bedd62751516">
+        <source>Test sent. It should be on your phone now.</source>
+        <target>Prueba enviada. Ya debería estar en tu teléfono.</target>
+      </trans-unit>
+      <trans-unit id="4edf4f4386f8ed7d44a01295cfba3abd">
+        <source>Unknown notification.</source>
+        <target>Notificación desconocida.</target>
+      </trans-unit>
+      <trans-unit id="248336101b461380a4b2391a7625493d">
+        <source>Saved</source>
+        <target>Guardado</target>
+      </trans-unit>
+      <trans-unit id="f164dcb99c07301244b261600f2187b5">
+        <source>Sending again.</source>
+        <target>Enviando de nuevo.</target>
+      </trans-unit>
+      <trans-unit id="0ef534e06d088380e8aea18e6b5190a5">
+        <source>History cleared.</source>
+        <target>Historial borrado.</target>
+      </trans-unit>
+      <trans-unit id="d660d3d5d4678fb53be87456f1894818">
+        <source>You do not have permission to change these settings.</source>
+        <target>No tienes permiso para cambiar estos ajustes.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/controllers/front/connect.php" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="4109e904bd66e6812acf190c4c2d23fa">
+        <source>This link has expired. Open the Pushimo module in your back office and connect again.</source>
+        <target>Este enlace ha caducado. Abre el módulo Pushimo en tu back office y conéctate de nuevo.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_phone.tpl" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="ff926347b66a1d2b80933e7b3f345f6f">
+        <source>Example notifications on a phone</source>
+        <target>Ejemplos de notificaciones en un teléfono</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_status.tpl" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="4b6fa55f73b66fad214a7e00df89dd67">
+        <source>See plans</source>
+        <target>Ver planes</target>
+      </trans-unit>
+      <trans-unit id="ad119d5ea30f6c26b58e0af5bc43c9fe">
+        <source>Contact support</source>
+        <target>Contactar con soporte</target>
+      </trans-unit>
+      <trans-unit id="cf0b674d4474a3a5ee3c74b39f1b8dd9">
+        <source>Connect again</source>
+        <target>Conectar de nuevo</target>
+      </trans-unit>
+      <trans-unit id="0c81534251293ba7769e84639cc5a7de">
+        <source>Last step: link your phone</source>
+        <target>Último paso: vincula tu teléfono</target>
+      </trans-unit>
+      <trans-unit id="9f4278244573336c80544f9bae95cb67">
+        <source>Install the app</source>
+        <target>Instala la aplicación</target>
+      </trans-unit>
+      <trans-unit id="83cf8bf4c48a89269302b30f2544c0da">
+        <source>Get the Pushimo app</source>
+        <target>Obtener la aplicación Pushimo</target>
+      </trans-unit>
+      <trans-unit id="85137257d9b856b8145241e55c77cb3a">
+        <source>Enter your User Key</source>
+        <target>Introduce tu User Key</target>
+      </trans-unit>
+      <trans-unit id="488fc00f7ff00133fc7b34a3b512d337">
+        <source>Show my User Key</source>
+        <target>Mostrar mi User Key</target>
+      </trans-unit>
+      <trans-unit id="8ef55b18d7e8d48a45c62c209d35d3cb">
+        <source>Send a test</source>
+        <target>Envía una prueba</target>
+      </trans-unit>
+      <trans-unit id="55c3ba75776879a323dd770576a7e0af">
+        <source>Use the button at the top of this page.</source>
+        <target>Usa el botón de la parte superior de esta página.</target>
+      </trans-unit>
+      <trans-unit id="167a7917fcde3a424038aaab14091a10">
+        <source>Notifications this month</source>
+        <target>Notificaciones este mes</target>
+      </trans-unit>
+      <trans-unit id="c82e92f0c6f5dafabcfa2e889738e68e">
+        <source>Resets on %date%</source>
+        <target>Se reinicia el %date%</target>
+      </trans-unit>
+      <trans-unit id="2e861dd6c730480f23a26c135f69e585">
+        <source>Phones ready</source>
+        <target>Teléfonos listos</target>
+      </trans-unit>
+      <trans-unit id="64609cb1c17afec060a77f44f5f2cbd8">
+        <source>Receiving notifications</source>
+        <target>Reciben notificaciones</target>
+      </trans-unit>
+      <trans-unit id="671247b3cfe6b465479eb77a078b0d2c">
+        <source>Link your first phone</source>
+        <target>Vincular mi primer teléfono</target>
+      </trans-unit>
+      <trans-unit id="630a3944f04ba9831bcedbef828daf5d">
+        <source>Alerts turned on</source>
+        <target>Alertas activadas</target>
+      </trans-unit>
+      <trans-unit id="f3cbb1d5f52b9056d13d5e6fe1965496">
+        <source>Choose alerts</source>
+        <target>Elegir alertas</target>
+      </trans-unit>
+      <trans-unit id="0b6cbdf7ad2928078f1600a3e8979485">
+        <source>Plan</source>
+        <target>Plan</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_rows.tpl" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="7f8c0283f16925caed8e632086b81b9c">
+        <source>Sent</source>
+        <target>Enviada</target>
+      </trans-unit>
+      <trans-unit id="5706de961fb376d701be6e7762d8b09c">
+        <source>Waiting</source>
+        <target>En espera</target>
+      </trans-unit>
+      <trans-unit id="8c48abffae0c09db432ba70243d49e34">
+        <source>Limit reached</source>
+        <target>Límite alcanzado</target>
+      </trans-unit>
+      <trans-unit id="50ab1d847e175723e3f782f780d72b16">
+        <source>Send again</source>
+        <target>Enviar de nuevo</target>
+      </trans-unit>
+      <trans-unit id="d7c8c85bf79bbe1b7188497c32c3b0ca">
+        <source>Failed</source>
+        <target>Error</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/page.tpl" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="5ebe403c753fab8887366d4d2d760ee3">
+        <source>Something went wrong. Reload the page and try again.</source>
+        <target>Algo ha fallado. Recarga la página e inténtalo de nuevo.</target>
+      </trans-unit>
+      <trans-unit id="5b4ba7c894e8584639c56051f8193d0f">
+        <source>Send test notification</source>
+        <target>Enviar notificación de prueba</target>
+      </trans-unit>
+      <trans-unit id="25d0a5f5371c13cc880ddd6f9fdb57bb">
+        <source>Multistore: you are changing the settings of %shop%.</source>
+        <target>Multitienda: estás cambiando los ajustes de %shop%.</target>
+      </trans-unit>
+      <trans-unit id="86e0a573a4891193e1c64423b57c3ed0">
+        <source>Your shop is connected. Send a test notification to see it on your phone.</source>
+        <target>Tu tienda está conectada. Envía una notificación de prueba para verla en tu teléfono.</target>
+      </trans-unit>
+      <trans-unit id="d3d2e617335f08df83599665eef8a418">
+        <source>Close</source>
+        <target>Cerrar</target>
+      </trans-unit>
+      <trans-unit id="5b6cf869265c13af8566f192b4ab3d2a">
+        <source>Documentation</source>
+        <target>Documentación</target>
+      </trans-unit>
+      <trans-unit id="db5eb84117d06047c97c9a0191b5fffe">
+        <source>Support</source>
+        <target>Soporte</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_badge.tpl" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="7b277018e43d41bc445731092b91547d">
+        <source>Not connected</source>
+        <target>No conectada</target>
+      </trans-unit>
+      <trans-unit id="e99180abf47a8b3a856e0bcb2656990a">
+        <source>Paused</source>
+        <target>En pausa</target>
+      </trans-unit>
+      <trans-unit id="2ec0d16e4ca169baedb9b2d50ec5c6d7">
+        <source>Connected</source>
+        <target>Conectada</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_recent.tpl" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="37039263cbf4195013c16f8dfe3f212f">
+        <source>Nothing sent yet</source>
+        <target>Aún no se ha enviado nada</target>
+      </trans-unit>
+      <trans-unit id="54e6c8be6bf2c9083275cade7ad42c88">
+        <source>Send a test notification, or wait for your next order.</source>
+        <target>Envía una notificación de prueba o espera a tu próximo pedido.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/dashboard.tpl" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="3b878279a04dc47d60932cb294d96259">
+        <source>Overview</source>
+        <target>Resumen</target>
+      </trans-unit>
+      <trans-unit id="a274f4d4670213a9045ce258c6c56b80">
+        <source>Notifications</source>
+        <target>Notificaciones</target>
+      </trans-unit>
+      <trans-unit id="f4f70727dc34561dfde1a3c529b6205c">
+        <source>Settings</source>
+        <target>Ajustes</target>
+      </trans-unit>
+      <trans-unit id="16d2b386b2034b9488996466aaae0b57">
+        <source>History</source>
+        <target>Historial</target>
+      </trans-unit>
+      <trans-unit id="499e5b2ead5b2d3d91ee0694c84b9851">
+        <source>Latest notifications</source>
+        <target>Últimas notificaciones</target>
+      </trans-unit>
+      <trans-unit id="453d11d297e3318a9112039e9a41ef3d">
+        <source>See all</source>
+        <target>Ver todo</target>
+      </trans-unit>
+      <trans-unit id="67a72c5ff32be10414e595b0befe4b36">
+        <source>High priority</source>
+        <target>Prioridad alta</target>
+      </trans-unit>
+      <trans-unit id="feb636ce172418a2cd317c5be9272649">
+        <source>Only orders of at least</source>
+        <target>Solo pedidos de al menos</target>
+      </trans-unit>
+      <trans-unit id="0fe5ed0ac1625a668317f81a48d63ce1">
+        <source>0 means every order</source>
+        <target>0 significa todos los pedidos</target>
+      </trans-unit>
+      <trans-unit id="33af8066d3c83110d4bd897f687cedd2">
+        <source>Order statuses</source>
+        <target>Estados del pedido</target>
+      </trans-unit>
+      <trans-unit id="63bfc29f5267ff10f02343e75fae44b3">
+        <source>None selected means every status</source>
+        <target>Sin selección significa todos los estados</target>
+      </trans-unit>
+      <trans-unit id="9a87574008bd02bcc899288a9161107f">
+        <source>When this many are left</source>
+        <target>Cuando queden</target>
+      </trans-unit>
+      <trans-unit id="36d9bad81186f1368761ba7d681c69b4">
+        <source>A low stock level set on a product comes first</source>
+        <target>El nivel de existencias bajas de un producto tiene prioridad</target>
+      </trans-unit>
+      <trans-unit id="a7dd303d7eb2626fe4fabbb81ffb4dc7">
+        <source>Send at</source>
+        <target>Enviar a las</target>
+      </trans-unit>
+      <trans-unit id="c03ca67dda321195d74c951097f240c6">
+        <source>Devices</source>
+        <target>Dispositivos</target>
+      </trans-unit>
+      <trans-unit id="c20b74161e2c8e1645cbc3bb2aecf067">
+        <source>Choose who receives the notifications of this shop. None selected means every device.</source>
+        <target>Elige quién recibe las notificaciones de esta tienda. Sin selección significa todos los dispositivos.</target>
+      </trans-unit>
+      <trans-unit id="63bca4eb19b46f88e275ac54043b1d29">
+        <source>Quiet hours</source>
+        <target>Horas de silencio</target>
+      </trans-unit>
+      <trans-unit id="9eaf489f678e1c9584bb3e44e4b3f940">
+        <source>Notifications wait until quiet hours end. High priority ones always arrive.</source>
+        <target>Las notificaciones esperan al final de las horas de silencio. Las de prioridad alta siempre llegan.</target>
+      </trans-unit>
+      <trans-unit id="5da618e8e4b89c66fe86e32cdafde142">
+        <source>From</source>
+        <target>De</target>
+      </trans-unit>
+      <trans-unit id="01b6e20344b68835c5ed1ddedf20d531">
+        <source>to</source>
+        <target>a</target>
+      </trans-unit>
+      <trans-unit id="c4b0e8e570750ff114b31f7026ac7316">
+        <source>Show customer details</source>
+        <target>Mostrar datos del cliente</target>
+      </trans-unit>
+      <trans-unit id="e223da7c01df9386ef638859e391fdbd">
+        <source>Adds the customer name, e-mail or message text to notifications. Off by default to protect your customers' privacy.</source>
+        <target>Añade el nombre, el correo o el mensaje del cliente a las notificaciones. Desactivado por defecto para proteger la privacidad de tus clientes.</target>
+      </trans-unit>
+      <trans-unit id="5a8723810645181847cd584dc690d0b7">
+        <source>Name shown in Pushimo</source>
+        <target>Nombre que se muestra en Pushimo</target>
+      </trans-unit>
+      <trans-unit id="52574609a5a0b6d4484deacc45a24aee">
+        <source>Leave empty to use the name of your shop.</source>
+        <target>Déjalo vacío para usar el nombre de tu tienda.</target>
+      </trans-unit>
+      <trans-unit id="c2cc7082a89c1ad6631a2f66af5f00c0">
+        <source>Connection</source>
+        <target>Conexión</target>
+      </trans-unit>
+      <trans-unit id="656a6828d7ef1bb791e42087c4b5ee6e">
+        <source>API key</source>
+        <target>Clave API</target>
+      </trans-unit>
+      <trans-unit id="89bafc3fbf9775cca6f499624f9d64f0">
+        <source>Stored encrypted in your shop.</source>
+        <target>Se guarda cifrada en tu tienda.</target>
+      </trans-unit>
+      <trans-unit id="f2576df50620c7041b086a0b721c4635">
+        <source>Disconnect this shop from Pushimo? Notifications stop until you connect again. Your settings are kept.</source>
+        <target>¿Desconectar esta tienda de Pushimo? Las notificaciones se detienen hasta que te conectes de nuevo. Tus ajustes se conservan.</target>
+      </trans-unit>
+      <trans-unit id="42ae25231906c83927831e0ef7c317ac">
+        <source>Disconnect</source>
+        <target>Desconectar</target>
+      </trans-unit>
+      <trans-unit id="877fbccd4bb890528355edca85e08d64">
+        <source>Optional: cron address</source>
+        <target>Opcional: dirección cron</target>
+      </trans-unit>
+      <trans-unit id="4b2aa1ad0b2867c37403d12db8613476">
+        <source>You do not need this. Notifications are sent right after each event, and retries run when someone visits your shop. For a shop with very few visits, call this address every 5 minutes. Keep it secret.</source>
+        <target>No la necesitas. Las notificaciones se envían justo después de cada evento, y los reintentos se hacen cuando alguien visita tu tienda. Si tu tienda tiene muy pocas visitas, llama a esta dirección cada 5 minutos. Mantenla en secreto.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/connect.tpl" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="d3b75b02663ae38711e1ea32e374e00c">
+        <source>Your shop, on your phone</source>
+        <target>Tu tienda, en tu teléfono</target>
+      </trans-unit>
+      <trans-unit id="0f31c1ef9517254d611aa59a19f31f8a">
+        <source>Get a push notification for each new order, payment problem, customer message and low stock. Connecting is free and takes about a minute.</source>
+        <target>Recibe una notificación push con cada nuevo pedido, problema de pago, mensaje de cliente y existencias bajas. Conectar es gratis y tarda un minuto.</target>
+      </trans-unit>
+      <trans-unit id="e95bdb15f70543dc2aa48845904358a2">
+        <source>Connect to Pushimo</source>
+        <target>Conectar con Pushimo</target>
+      </trans-unit>
+      <trans-unit id="e9754206510dca05df4c744667419c50">
+        <source>You log in or sign up on pushimo.com, approve this shop, and come straight back here.</source>
+        <target>Inicias sesión o te registras en pushimo.com, apruebas esta tienda y vuelves directamente aquí.</target>
+      </trans-unit>
+      <trans-unit id="4b4810e80b48bb0d7bc917ba79ca7c84">
+        <source>Connect with an API key instead</source>
+        <target>Conectar con una clave API</target>
+      </trans-unit>
+      <trans-unit id="49ab28040dfa07f53544970c6d147e1e">
+        <source>Connect</source>
+        <target>Conectar</target>
+      </trans-unit>
+      <trans-unit id="0e20ee2970832e81af4c2ac0aed34bfb">
+        <source>Copy a key from your Pushimo dashboard</source>
+        <target>Copiar una clave desde tu panel de Pushimo</target>
+      </trans-unit>
+      <trans-unit id="4c9167a2d3958f1e41e7c058cb914912">
+        <source>It is stored encrypted and never shown again.</source>
+        <target>Se guarda cifrada y no se vuelve a mostrar.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_history.tpl" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="d7778d0c64b6ba21494c97f77a66885a">
+        <source>Filter</source>
+        <target>Filtro</target>
+      </trans-unit>
+      <trans-unit id="b1c94ca2fbc3e78fc30069c8d0f01680">
+        <source>All</source>
+        <target>Todas</target>
+      </trans-unit>
+      <trans-unit id="7cb2c2daaea9140df8f81b2e750c10e9">
+        <source>Not delivered</source>
+        <target>No entregadas</target>
+      </trans-unit>
+      <trans-unit id="810fc0ef1582d89d44de95c8947dfd4a">
+        <source>Clear the notification history?</source>
+        <target>¿Borrar el historial de notificaciones?</target>
+      </trans-unit>
+      <trans-unit id="5da05bc8549774067d26020eba9bec46">
+        <source>Clear history</source>
+        <target>Borrar historial</target>
+      </trans-unit>
+      <trans-unit id="236c7642a79eeb1b4154eb4712bd4068">
+        <source>Newer</source>
+        <target>Más recientes</target>
+      </trans-unit>
+      <trans-unit id="625fd29749d91880963143cfd589bd8f">
+        <source>Older</source>
+        <target>Más antiguas</target>
+      </trans-unit>
+      <trans-unit id="c95619a2916f7f91406ccd4fece3680a">
+        <source>Everything was delivered</source>
+        <target>Todo se ha entregado</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

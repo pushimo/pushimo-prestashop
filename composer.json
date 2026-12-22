@@ -1,0 +1,35 @@
+{
+    "name": "pushimo/pushimo-prestashop",
+    "description": "Official Pushimo module for PrestaShop: orders, customers and stock alerts as push notifications on your phone.",
+    "type": "prestashop-module",
+    "license": "AFL-3.0",
+    "homepage": "https://pushimo.com",
+    "support": {
+        "docs": "https://github.com/pushimo/pushimo-prestashop#readme",
+        "issues": "https://github.com/pushimo/pushimo-prestashop/issues"
+    },
+    "require": {
+        "php": ">=8.1",
+        "pushimo/pushimo-php": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": { "PrestaShop\\Module\\Pushimo\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "PrestaShop\\Module\\Pushimo\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix"
+    },
+    "config": {
+        "platform": { "php": "8.1.0" },
+        "prepend-autoloader": false,
+        "sort-packages": true
+    }
+}
