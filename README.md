@@ -1,10 +1,14 @@
-<p align="center"><img src="docs/images/overview.png" alt="Pushimo in the PrestaShop back office" width="860"></p>
-
 # Pushimo for PrestaShop
 
 Get a push notification on your phone for each new order, payment problem, customer message and low stock.
 
 The official [Pushimo](https://pushimo.com) module. Free, no cron job, nothing added to your shop's pages.
+
+<p align="center"><a href="https://github.com/pushimo/pushimo-prestashop/releases/latest"><img src="docs/images/download.png" alt="Download the free module" width="380"></a></p>
+
+<p align="center">Click the button, then click <b>pushimo.zip</b> on the page that opens.<br>Do not use the green <b>Code</b> button or "Source code": PrestaShop cannot install those files.</p>
+
+<p align="center"><img src="docs/images/overview.png" alt="Pushimo in the PrestaShop back office" width="860"></p>
 
 ## What you need
 
@@ -17,8 +21,6 @@ The official [Pushimo](https://pushimo.com) module. Free, no cron job, nothing a
 1. Download **pushimo.zip** from the [latest release](https://github.com/pushimo/pushimo-prestashop/releases/latest).
 2. In your back office, open **Modules > Module Manager**, click **Upload a module** and choose the file.
 3. Click **Configure**.
-
-Download `pushimo.zip`, not "Source code": the source has no `vendor` folder and cannot be installed.
 
 ## Connect your shop
 
