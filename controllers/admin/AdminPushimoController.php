@@ -7,6 +7,7 @@
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
 
+use PrestaShop\Module\Pushimo\Admin\ManualPush;
 use PrestaShop\Module\Pushimo\Admin\View;
 use PrestaShop\Module\Pushimo\Config;
 use PrestaShop\Module\Pushimo\Connection;
@@ -100,7 +101,7 @@ class AdminPushimoController extends ModuleAdminController
     {
         $this->requireEdit();
         try {
-            (new Connection())->connectWithKey((string) Tools::getValue('key'));
+            (new Connection())->connectWithPasted((string) Tools::getValue('key'));
         } catch (ConnectionError $e) {
             $this->fail($this->view->error($e->reason === 'auth' || $e->reason === 'invalid_api_key' ? 'invalid_key' : $e->reason));
         }
@@ -159,6 +160,26 @@ class AdminPushimoController extends ModuleAdminController
         ] + $this->partials());
     }
 
+    /** "Send a push": the text comes from the employee, so everything is checked again here. */
+    public function displayAjaxSend()
+    {
+        $this->requireEdit();
+        $raw = [];
+        foreach (['id', 'source', 'title', 'message', 'priority', 'url', 'image_url', 'devices', 'todo'] as $name) {
+            $raw[$name] = Tools::getValue('push_' . $name);
+        }
+        $idShop = (int) $this->context->shop->id;
+        $idEmployee = (int) $this->context->employee->id;
+        $result = (new ManualPush($this->view))->send(ManualPush::clean($raw), $idShop, $idEmployee);
+        $this->reply([
+            'ok' => $result['ok'],
+            'text' => $result['text'],
+            'plans' => !empty($result['plans']),
+            // A new form after a push that was accepted; the same one again after a failure.
+            'next' => $result['ok'] ? ['id' => ManualPush::newId(), 'source' => ManualPush::lastSource($idShop, $idEmployee)] : null,
+        ] + $this->partials());
+    }
+
     public function displayAjaxRefresh()
     {
         $connection = new Connection();
@@ -169,8 +190,30 @@ class AdminPushimoController extends ModuleAdminController
             } catch (PushimoException $e) {
                 $this->fail($this->view->error($e->errorCode), $this->partials());
             }
+            $connection->refreshHealth($key);
         }
         $this->reply($this->partials());
+    }
+
+    /** One switch of the Website Health Check card. Saved only when Pushimo accepts it. */
+    public function displayAjaxHealth()
+    {
+        $this->requireEdit();
+        $check = (string) Tools::getValue('check');
+        $connection = new Connection();
+        $key = $connection->key();
+        if ($key === null || !in_array($check, ['enabled', 'ssl', 'domain'], true)) {
+            $this->fail($this->view->error($key === null ? 'unreadable' : 'invalid_request'));
+        }
+        try {
+            $connection->saveHealth($key, [$check => (bool) Tools::getValue('on')], (new Settings())->get('devices'));
+        } catch (ConnectionError $e) {
+            if ($e->reason !== 'connection_error') {
+                $connection->refreshHealth($key); // For example the plan has just ended.
+            }
+            $this->fail($this->view->error($e->reason), $this->partials());
+        }
+        $this->reply(['message' => $this->view->t('Saved')] + $this->partials());
     }
 
     public function displayAjaxEvent()
@@ -193,8 +236,13 @@ class AdminPushimoController extends ModuleAdminController
             $values[$name] = Tools::getValue($name, is_array($default) || $name === 'statuses' ? [] : false);
         }
         $values['min_total'] = str_replace(',', '.', (string) $values['min_total']);
-        (new Settings())->save($values);
+        $settings = new Settings();
+        $before = $settings->get('devices');
+        $settings->save($values);
         $this->planSummary();
+        if ($settings->get('devices') !== $before) {
+            $this->moveHealthAlerts($settings->get('devices'));
+        }
         $this->reply(['message' => $this->view->t('Saved')]);
     }
 
@@ -229,6 +277,22 @@ class AdminPushimoController extends ModuleAdminController
         }
     }
 
+    /** The alerts of Website Health Check come from Pushimo, which has to know the chosen devices. */
+    private function moveHealthAlerts(array $devices)
+    {
+        $connection = new Connection();
+        $key = $connection->key();
+        $now = $connection->health()['monitoring'] ?? [];
+        if ($key === null || (empty($now['enabled']) && empty($now['ssl']['enabled']) && empty($now['domain']['enabled']))) {
+            return;
+        }
+        try {
+            $connection->saveHealth($key, [], $devices);
+        } catch (ConnectionError $e) {
+            $this->fail($this->view->error($e->reason));
+        }
+    }
+
     private function refreshQuietly(Connection $connection, $key)
     {
         try {
@@ -245,6 +309,9 @@ class AdminPushimoController extends ModuleAdminController
 
         return [
             'status' => $this->context->smarty->fetch($dir . '_status.tpl'),
+            'health' => $this->context->smarty->fetch($dir . '_health.tpl'),
+            'setup' => $this->context->smarty->fetch($dir . '_setup.tpl'),
+            'connection' => $this->context->smarty->fetch($dir . '_connection.tpl'),
             'badge' => $this->context->smarty->fetch($dir . '_badge.tpl'),
             'recent' => $this->context->smarty->fetch($dir . '_recent.tpl'),
             'history' => $this->context->smarty->fetch($dir . '_history.tpl'),

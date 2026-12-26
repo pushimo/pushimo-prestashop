@@ -11,16 +11,6 @@
     {/if}
   </div>
 {/if}
-{if !$pushimo.pause && !$pushimo.phones}
-  <div class="pu-card">
-    <h3>{l s='Last step: link your phone' d='Modules.Pushimo.Admin'}</h3>
-    <ol class="pu-steps">
-      <li><strong>{l s='Install the app' d='Modules.Pushimo.Admin'}</strong><a href="{$pushimo.links.app|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">{l s='Get the Pushimo app' d='Modules.Pushimo.Admin'}</a></li>
-      <li><strong>{l s='Enter your User Key' d='Modules.Pushimo.Admin'}</strong><a href="{$pushimo.links.user_key|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">{l s='Show my User Key' d='Modules.Pushimo.Admin'}</a></li>
-      <li><strong>{l s='Send a test' d='Modules.Pushimo.Admin'}</strong>{l s='Use the button at the top of this page.' d='Modules.Pushimo.Admin'}</li>
-    </ol>
-  </div>
-{/if}
 <div class="pu-stats">
   <div class="pu-stat">
     <span>{l s='Notifications this month' d='Modules.Pushimo.Admin'}</span>

@@ -59,7 +59,7 @@ final class Notifier
 
                 return;
             }
-            if (Repository::countLastHour($message->event, $message->idShop) >= self::HOURLY) {
+            if (Repository::count($message->event, $message->idShop, 3600) >= self::HOURLY) {
                 return;
             }
         }

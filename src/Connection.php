@@ -69,23 +69,47 @@ final class Connection
 
     // ------------------------------------------------------------ connect
 
-    /** Saves a pasted key for the current shop context, once Pushimo has accepted it. */
-    public function connectWithKey(string $key, string $origin = 'pasted'): void
+    /** What the owner pasted: the one-time code of their Pushimo dashboard, or an API key. */
+    public function connectWithPasted(string $value): void
     {
-        $key = trim($key);
+        $value = trim($value);
+        if (!str_starts_with($value, 'pcc_')) {
+            // Swapped for a key of this shop, which uses the website plan. The pasted key is not kept.
+            $this->connectWith([], self::checked($value));
+
+            return;
+        }
+        try {
+            $this->connectWithCode($value);
+        } catch (ConnectionError $e) {
+            throw \in_array($e->reason, ['invalid_token', 'unprocessable'], true) ? new ConnectionError('bad_code', $e) : $e;
+        }
+    }
+
+    /** An API key that looks right, before anything is sent. */
+    private static function checked(string $key): string
+    {
         if (stripos($key, 'PUSHIMO-') === 0) {
             throw new ConnectionError('user_key');
         }
         if (preg_match(self::KEY_PATTERN, $key) !== 1) {
             throw new ConnectionError('invalid_key');
         }
+
+        return $key;
+    }
+
+    /** Saves this shop's key for the current shop context, once Pushimo has accepted it. */
+    private function save(string $key): void
+    {
         try {
             $this->refresh($key);
         } catch (PushimoException $e) {
             throw new ConnectionError($e->errorCode, $e);
         }
+        $this->refreshHealth($key);
         \Configuration::updateValue(Config::API_KEY, $this->cipher()->encrypt($key));
-        \Configuration::updateValue(Config::ORIGIN, $origin);
+        \Configuration::updateValue(Config::ORIGIN, 'connect');
         foreach (\Shop::getContextListShopID() as $idShop) {
             Queue\Repository::requeue((int) $idShop);
         }
@@ -134,23 +158,30 @@ final class Connection
         return ['shop' => (int) $saved['shop'], 'group' => (int) $saved['group'], 'back' => (string) $this->cipher()->decrypt((string) $saved['back'])];
     }
 
-    /** One-click connect: swaps the one-time code for this shop's own API key. */
+    /** Swaps a one-time code for this shop's own API key: psc_ from one-click connect, pcc_ from the dashboard. */
     public function connectWithCode(string $code): void
     {
-        if (preg_match('/^psc_[A-Za-z0-9]{32}$/', $code) !== 1) {
-            throw new ConnectionError('invalid_code');
+        $pasted = str_starts_with($code, 'pcc_');
+        if (preg_match('/^p[cs]c_[A-Za-z0-9]{32}$/', $code) !== 1) {
+            throw new ConnectionError($pasted ? 'bad_code' : 'invalid_code');
         }
-        $context = \Context::getContext();
-        $data = $this->call('POST', null, [
-            'connect_code' => $code,
-            'shop_url' => $context->shop->getBaseURL(true),
-        ]);
+        $this->connectWith(['connect_code' => $code]);
+    }
+
+    /**
+     * Asks Pushimo for this shop's own key and saves it.
+     *
+     * @param array<string, string> $proof the one-time code, or nothing with an API key
+     */
+    private function connectWith(array $proof, ?string $ownKey = null): void
+    {
+        $data = $this->call('POST', $ownKey, $proof + ['platform' => 'prestashop', 'shop_url' => \Context::getContext()->shop->getBaseURL(true)]);
         $key = $data['api_key'] ?? null;
         if (!\is_string($key)) {
             throw new ConnectionError('invalid_response');
         }
         $shared = \Configuration::getGlobalValue(Config::ORIGIN) === 'connect' ? (string) \Configuration::getGlobalValue(Config::API_KEY) : '';
-        $this->connectWithKey($key, 'connect');
+        $this->save(self::checked($key));
         if ($shared !== '' && \Shop::getContext() !== \Shop::CONTEXT_ALL && !$this->accepted($shared)) {
             // Pushimo keeps one key per shop address. The key shared by the other shops was replaced: give them the new one.
             \Configuration::updateGlobalValue(Config::API_KEY, $this->cipher()->encrypt($key));
@@ -258,6 +289,47 @@ final class Connection
         ]);
     }
 
+    // ------------------------------------------------------------ Website Health Check
+
+    /**
+     * What Pushimo last said about the checks of this shop (GET /shops/monitoring), and when it was asked.
+     *
+     * @return array<string, mixed>
+     */
+    public function health(?int $idShop = null): array
+    {
+        return $this->account($idShop)['health'] ?? [];
+    }
+
+    /** Asks Pushimo for the last results. Without an answer the known ones stay. */
+    public function refreshHealth(string $key): void
+    {
+        $known = $this->accounts()[self::id($key)]['health'] ?? [];
+        try {
+            $known = $this->call('GET', $key, null, 'shops/monitoring');
+        } catch (ConnectionError) {
+            // Pushimo cannot be reached right now: the page still opens.
+        }
+        $this->remember($key, ['health' => ['checked' => time()] + $known]);
+    }
+
+    /**
+     * Turns checks on or off. The checks themselves run on Pushimo, never in the shop.
+     *
+     * @param array<string, bool> $changes "enabled" (up or down), "ssl", "domain"; the others stay as they are
+     * @param string[] $devices who gets the alerts, empty for every device
+     */
+    public function saveHealth(string $key, array $changes, array $devices): void
+    {
+        $known = $this->accounts()[self::id($key)]['health']['monitoring'] ?? [];
+        $answer = $this->call('PUT', $key, $changes + [
+            'shop_url' => \Context::getContext()->shop->getBaseURL(true),
+            'enabled' => !empty($known['enabled']),
+            'devices' => $devices,
+        ], 'shops/monitoring');
+        $this->remember($key, ['health' => ['checked' => time()] + $answer]);
+    }
+
     public function noteSuccess(string $key, ?Quota $quota): void
     {
         $known = $this->accounts()[self::id($key)] ?? [];
@@ -320,13 +392,13 @@ final class Connection
     // ------------------------------------------------------------ helpers
 
     /**
-     * The two calls the SDK does not have (creating and deleting this shop's key), over the SDK's transport.
+     * The calls the SDK does not have (this shop's key and its checks), over the SDK's transport.
      *
-     * @param array<string, string>|null $body
+     * @param array<string, mixed>|null $body
      *
      * @return array<string, mixed>
      */
-    private function call(string $method, ?string $key, ?array $body): array
+    private function call(string $method, ?string $key, ?array $body, string $path = 'shops/connection'): array
     {
         $headers = ['Accept' => 'application/json', 'User-Agent' => 'pushimo-prestashop/' . Config::VERSION];
         if ($key !== null) {
@@ -336,7 +408,7 @@ final class Connection
             $headers['Content-Type'] = 'application/json';
         }
         try {
-            $response = (new CurlTransport())->send(new Request($method, Config::apiUrl() . 'shops/connection', $headers, $body === null ? null : (string) json_encode($body)), 10, 5);
+            $response = (new CurlTransport())->send(new Request($method, Config::apiUrl() . $path, $headers, $body === null ? null : (string) json_encode($body)), 10, 5);
         } catch (\Throwable $e) {
             throw new ConnectionError('connection_error', $e);
         }

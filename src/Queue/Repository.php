@@ -85,10 +85,10 @@ final class Repository
         return (int) $db->Affected_Rows() > 0;
     }
 
-    public static function countLastHour(string $event, int $idShop): int
+    public static function count(string $event, int $idShop, int $seconds): int
     {
         return (int) \Db::getInstance()->getValue(
-            'SELECT COUNT(*) FROM `' . _DB_PREFIX_ . self::TABLE . '` WHERE `event` = \'' . pSQL($event) . '\' AND `id_shop` = ' . $idShop . ' AND `created_at` > ' . (time() - 3600),
+            'SELECT COUNT(*) FROM `' . _DB_PREFIX_ . self::TABLE . '` WHERE `event` = \'' . pSQL($event) . '\' AND `id_shop` = ' . $idShop . ' AND `created_at` > ' . (time() - $seconds),
             false
         );
     }

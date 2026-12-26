@@ -24,7 +24,7 @@ final class ConnectionTest extends TestCase
     public function testBadKeysAreRefusedBeforeAnyRequest(string $key, string $reason): void
     {
         try {
-            (new Connection())->connectWithKey($key);
+            (new Connection())->connectWithPasted($key);
             self::fail();
         } catch (ConnectionError $e) {
             self::assertSame($reason, $e->reason);
@@ -39,6 +39,18 @@ final class ConnectionTest extends TestCase
         yield ['pushimo-ABCDE-ABCDE-ABCDE-ABCDE', 'user_key'];
         yield ['pwk_live_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'invalid_key'];
         yield [self::KEY . 'a', 'invalid_key'];
+    }
+
+    public function testBrokenDashboardCodeIsRefusedBeforeAnyRequest(): void
+    {
+        $this->expectExceptionObject(new ConnectionError('bad_code'));
+        (new Connection())->connectWithPasted(' pcc_tooshort ');
+    }
+
+    public function testAnythingElsePastedIsTreatedAsAKey(): void
+    {
+        $this->expectExceptionObject(new ConnectionError('user_key'));
+        (new Connection())->connectWithPasted('PUSHIMO-ABCDE-ABCDE-ABCDE-ABCDE');
     }
 
     public function testStoredKey(): void

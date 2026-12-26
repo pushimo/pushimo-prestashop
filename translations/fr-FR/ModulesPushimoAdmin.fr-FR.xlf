@@ -22,6 +22,206 @@
         <source>Some files of the module are missing. Please download pushimo.zip again from its releases page.</source>
         <target>Des fichiers du module sont manquants. Téléchargez à nouveau pushimo.zip depuis sa page de téléchargement.</target>
       </trans-unit>
+      <trans-unit id="ac59b49ddcf8a949ddc9be4a93f93c56">
+        <source>This code has expired, was already used or belongs to another address. Get a new one in your Pushimo dashboard, under Sites &amp; shops.</source>
+        <target>Ce code a expiré, a déjà été utilisé ou correspond à une autre adresse. Obtenez-en un nouveau dans votre tableau de bord Pushimo, sous Sites &amp; shops.</target>
+      </trans-unit>
+      <trans-unit id="656a6828d7ef1bb791e42087c4b5ee6e">
+        <source>API key</source>
+        <target>Clé API</target>
+      </trans-unit>
+      <trans-unit id="6a3aa625661e7783174fb5c579a8b496">
+        <source>Website Health Check</source>
+        <target>Surveillance du site</target>
+      </trans-unit>
+      <trans-unit id="296065f07bc09c6c7fd7389749df898c">
+        <source>Get instant notifications when your shop goes down or becomes unreachable. Take action before downtime costs you orders.</source>
+        <target>Recevez une notification immédiate quand votre boutique tombe en panne ou devient inaccessible. Agissez avant que la panne ne vous coûte des commandes.</target>
+      </trans-unit>
+      <trans-unit id="965ac9fc37deee37d64c49b142d59af6">
+        <source>Website Health Check: see how to unlock it</source>
+        <target>Surveillance du site : voir comment l'activer</target>
+      </trans-unit>
+      <trans-unit id="efc45797ddd32ddad81371c29f3d549b">
+        <source>What is this?</source>
+        <target>C'est quoi ?</target>
+      </trans-unit>
+      <trans-unit id="ec53a8c4f07baed5d8825072c89799be">
+        <source>Status</source>
+        <target>État</target>
+      </trans-unit>
+      <trans-unit id="f55150101d7e06e78cb9994ebea0a379">
+        <source>Checks</source>
+        <target>Contrôles</target>
+      </trans-unit>
+      <trans-unit id="df583ae7ba964fd4806b55904da81813">
+        <source>Alerts</source>
+        <target>Alertes</target>
+      </trans-unit>
+      <trans-unit id="79eb6664f053ca7f04ab5812b83b5e41">
+        <source>Last response time</source>
+        <target>Dernier temps de réponse</target>
+      </trans-unit>
+      <trans-unit id="5af41a6bd03a7b6c1c63b65d3c2ea92f">
+        <source>Down for</source>
+        <target>En panne depuis</target>
+      </trans-unit>
+      <trans-unit id="c84860a9f6e5104c0f3572c47211cc21">
+        <source>Not monitored</source>
+        <target>Non surveillé</target>
+      </trans-unit>
+      <trans-unit id="e2f640bf5d42c17d4f13cea86264b277">
+        <source>Every 5 minutes</source>
+        <target>Toutes les 5 minutes</target>
+      </trans-unit>
+      <trans-unit id="3919b0d90c128a055eb0e61a8e6354e9">
+        <source>Down and back up</source>
+        <target>Panne et retour en ligne</target>
+      </trans-unit>
+      <trans-unit id="54f664c70c22054ea0d8d26fc3997ce7">
+        <source>Online</source>
+        <target>En ligne</target>
+      </trans-unit>
+      <trans-unit id="08a38277b0309070706f6652eeae9a53">
+        <source>Down</source>
+        <target>En panne</target>
+      </trans-unit>
+      <trans-unit id="764e5222d85fe030932fe8fb3e8233cb">
+        <source>First check pending</source>
+        <target>Premier contrôle en attente</target>
+      </trans-unit>
+      <trans-unit id="6caa7103bf3a3a9bdc3dcffb7f154109">
+        <source>Monitoring off</source>
+        <target>Surveillance désactivée</target>
+      </trans-unit>
+      <trans-unit id="24ad57b471529c66f83e0b8374703051">
+        <source>%count% min</source>
+        <target>%count% min</target>
+      </trans-unit>
+      <trans-unit id="3ad9de647b2fc2ff53241f9ca7f81784">
+        <source>%count% h</source>
+        <target>%count% h</target>
+      </trans-unit>
+      <trans-unit id="375228be9ad759021c4508aef73d6055">
+        <source>SSL certificate expiry</source>
+        <target>Expiration du certificat SSL</target>
+      </trans-unit>
+      <trans-unit id="ab2ad9f3fd4e0520a646757ba3e73223">
+        <source>A reminder 14, 7, 3 and 1 days before your SSL certificate expires, so customers never see a security warning.</source>
+        <target>Un rappel 14, 7, 3 et 1 jours avant l'expiration de votre certificat SSL, pour que vos clients ne voient jamais d'avertissement de sécurité.</target>
+      </trans-unit>
+      <trans-unit id="d9d31c0fe9ff72663e22aed3876c1ab5">
+        <source>Domain name expiry</source>
+        <target>Expiration du nom de domaine</target>
+      </trans-unit>
+      <trans-unit id="9be39107fb874ab11aca6099a7d0b844">
+        <source>A reminder 30, 14, 7 and 1 days before your domain name expires.</source>
+        <target>Un rappel 30, 14, 7 et 1 jours avant l'expiration de votre nom de domaine.</target>
+      </trans-unit>
+      <trans-unit id="bc62659746724ce671486aaf20ff8489">
+        <source>The registry of this domain does not publish its expiry date.</source>
+        <target>Le registre de ce domaine ne publie pas sa date d'expiration.</target>
+      </trans-unit>
+      <trans-unit id="33b9c6a11b86be3cd2fb6fde866c0199">
+        <source>Expired on %date%</source>
+        <target>Expiré le %date%</target>
+      </trans-unit>
+      <trans-unit id="4ee6a167c0087f3a60ea88f55e1eb42a">
+        <source>Days left: %count% · %date%</source>
+        <target>Jours restants : %count% · %date%</target>
+      </trans-unit>
+      <trans-unit id="f17bc0f7a32d20bbfcdc7ab87000c177">
+        <source>Checked from outside your server</source>
+        <target>Contrôlé depuis l'extérieur de votre serveur</target>
+      </trans-unit>
+      <trans-unit id="946469f55ab99544c7ef6b6b9d0a055c">
+        <source>High priority alerts, even in quiet hours</source>
+        <target>Alertes prioritaires, même pendant les heures calmes</target>
+      </trans-unit>
+      <trans-unit id="bddcd1fd5c03b390b85bc1063cea8cd0">
+        <source>Back up alert when it recovers</source>
+        <target>Alerte au retour en ligne</target>
+      </trans-unit>
+      <trans-unit id="43823be649baa3945de5fa8903658727">
+        <source>Not counted in your notifications</source>
+        <target>Non décompté de vos notifications</target>
+      </trans-unit>
+      <trans-unit id="146ffe2fd9fa5bec3b63b52543793ec7">
+        <source>Show more</source>
+        <target>Afficher plus</target>
+      </trans-unit>
+      <trans-unit id="c74ea6dbff701bfa23819583c52ebd97">
+        <source>Show less</source>
+        <target>Afficher moins</target>
+      </trans-unit>
+      <trans-unit id="991ee25d58c0af60e0cd5544d61fc11b">
+        <source>Know the moment your shop goes down</source>
+        <target>Sachez immédiatement quand votre boutique est en panne</target>
+      </trans-unit>
+      <trans-unit id="e294e77d1e123372db3326ab716181e8">
+        <source>A shop that is down cannot warn you itself. Website Health Check watches it from outside, day and night, and tells you on your phone right away.</source>
+        <target>Une boutique en panne ne peut pas vous prévenir elle-même. La surveillance du site la contrôle de l'extérieur, jour et nuit, et vous avertit tout de suite sur votre téléphone.</target>
+      </trans-unit>
+      <trans-unit id="b132c351559f20480fc9a1317925d578">
+        <source>Checked every 5 minutes</source>
+        <target>Contrôlée toutes les 5 minutes</target>
+      </trans-unit>
+      <trans-unit id="9e711d87bc19258efe8f7faa511a5f94">
+        <source>From Pushimo, not from your server, so it works even when your hosting fails.</source>
+        <target>Depuis Pushimo et non depuis votre serveur : cela fonctionne même quand votre hébergement est en panne.</target>
+      </trans-unit>
+      <trans-unit id="2feb674798ac695ed6d0d251d46c5bf0">
+        <source>Instant down alert</source>
+        <target>Alerte de panne immédiate</target>
+      </trans-unit>
+      <trans-unit id="68469e0a3c66f45730f1c69c2e4bb20a">
+        <source>High priority, confirmed twice so you are not woken up for nothing.</source>
+        <target>Priorité haute, confirmée deux fois pour ne pas vous réveiller pour rien.</target>
+      </trans-unit>
+      <trans-unit id="5c93e3ded5c80a1d33aa889994e285f3">
+        <source>Back up alert</source>
+        <target>Alerte de retour en ligne</target>
+      </trans-unit>
+      <trans-unit id="92eeff5181e68576a3beb545ac859c3a">
+        <source>Know when your shop recovers and how long it was down.</source>
+        <target>Sachez quand votre boutique revient en ligne et combien de temps la panne a duré.</target>
+      </trans-unit>
+      <trans-unit id="cb2851e10af312ac1642b2ef7bb230c2">
+        <source>SSL and domain expiry reminders</source>
+        <target>Rappels d'expiration SSL et domaine</target>
+      </trans-unit>
+      <trans-unit id="10206d44662d62ed818de9ac9d167c6a">
+        <source>Days before your certificate or domain name expires, never after.</source>
+        <target>Quelques jours avant l'expiration de votre certificat ou nom de domaine, jamais après.</target>
+      </trans-unit>
+      <trans-unit id="bab04c8ebbee5d9f299b615708e0221d">
+        <source>See website plans</source>
+        <target>Voir les offres pour sites</target>
+      </trans-unit>
+      <trans-unit id="20e68f3e78916cdba5853c9544944789">
+        <source>Maybe later</source>
+        <target>Plus tard</target>
+      </trans-unit>
+      <trans-unit id="bf80d21bc94ae9cd36470c44680c05ab">
+        <source>1, 5 or 25 websites. It unlocks automatically after your purchase.</source>
+        <target>1, 5 ou 25 sites. L'activation est automatique après votre achat.</target>
+      </trans-unit>
+      <trans-unit id="b42b4809701c004dd0a92972c33b60cd">
+        <source>Connect this shop again to use Website Health Check. Your settings are kept.</source>
+        <target>Connectez de nouveau cette boutique pour utiliser la surveillance du site. Vos réglages sont conservés.</target>
+      </trans-unit>
+      <trans-unit id="86c4a691cc75f19ec356ca88a1066029">
+        <source>Website Health Check works for live shops with a public address only.</source>
+        <target>La surveillance du site fonctionne uniquement pour les boutiques en ligne avec une adresse publique.</target>
+      </trans-unit>
+      <trans-unit id="c26d5e52c6262c7b194163565c0b8d0f">
+        <source>This shop shares the connection of another address. Connect it on its own to use Website Health Check.</source>
+        <target>Cette boutique partage la connexion d'une autre adresse. Connectez-la séparément pour utiliser la surveillance du site.</target>
+      </trans-unit>
+      <trans-unit id="c91d0e5b1ee6869b4a957b89907ec6cb">
+        <source>Website Health Check needs a paid website plan.</source>
+        <target>La surveillance du site nécessite une offre payante pour sites.</target>
+      </trans-unit>
     </body>
   </file>
   <file original="modules/pushimo/src/DailySummary.php" source-language="en-US" target-language="fr-FR" datatype="plaintext">
@@ -74,9 +274,9 @@
         <source>You have reached the monthly limit of your Pushimo plan. Notifications start again when it resets, or right after an upgrade.</source>
         <target>Vous avez atteint la limite mensuelle de votre offre Pushimo. Les notifications reprennent à la remise à zéro, ou dès que vous changez d'offre.</target>
       </trans-unit>
-      <trans-unit id="d674c24b3ca3d17a37ff21a3522ba3d9">
-        <source>Your Pushimo plan has no free API key left. Delete an old key in your Pushimo dashboard, then connect again.</source>
-        <target>Votre offre Pushimo n'a plus de clé API disponible. Supprimez une ancienne clé dans votre tableau de bord Pushimo, puis réessayez.</target>
+      <trans-unit id="01f5490080482c79beb1938d761631ad">
+        <source>Your Pushimo plan has no website left. Upgrade it, or disconnect another website in your Pushimo dashboard, then connect again.</source>
+        <target>Votre offre Pushimo n'a plus de site disponible. Passez à une offre supérieure ou déconnectez un autre site dans votre tableau de bord Pushimo, puis réessayez.</target>
       </trans-unit>
       <trans-unit id="2f292f8880bc70fefd61360fb6d63a33">
         <source>The connection was canceled. Nothing was changed.</source>
@@ -242,6 +442,18 @@
         <source>All shops</source>
         <target>Toutes les boutiques</target>
       </trans-unit>
+      <trans-unit id="189fd8e2e83705db0259b1af9976ef12">
+        <source>Send a push</source>
+        <target>Envoyer un push</target>
+      </trans-unit>
+      <trans-unit id="5275ed619596162ae91435723f7d7cc3">
+        <source>Your TODO list is full. Complete some tasks on your phone, then send it again.</source>
+        <target>Votre liste TODO est pleine. Terminez quelques tâches sur votre téléphone, puis renvoyez.</target>
+      </trans-unit>
+      <trans-unit id="9fd4738536805a2a526845336e3d7c3c">
+        <source>This push is already being sent. Wait a moment before you try again.</source>
+        <target>Ce push est déjà en cours d'envoi. Patientez un instant avant de réessayer.</target>
+      </trans-unit>
     </body>
   </file>
   <file original="modules/pushimo/src/Event/Listener.php" source-language="en-US" target-language="fr-FR" datatype="plaintext">
@@ -382,6 +594,18 @@
         <source>Example notifications on a phone</source>
         <target>Exemples de notifications sur un téléphone</target>
       </trans-unit>
+      <trans-unit id="97bc592b27a9ada2d9a4bb418ed0ebed">
+        <source>now</source>
+        <target>maintenant</target>
+      </trans-unit>
+      <trans-unit id="c5a1d5692942c5326ed96913e0ceb2bb">
+        <source>2m ago</source>
+        <target>il y a 2 min</target>
+      </trans-unit>
+      <trans-unit id="6ac457929fc86197cf314aa0c55516d3">
+        <source>5m ago</source>
+        <target>il y a 5 min</target>
+      </trans-unit>
     </body>
   </file>
   <file original="modules/pushimo/views/templates/admin/_status.tpl" source-language="en-US" target-language="fr-FR" datatype="plaintext">
@@ -398,33 +622,13 @@
         <source>Connect again</source>
         <target>Se reconnecter</target>
       </trans-unit>
-      <trans-unit id="0c81534251293ba7769e84639cc5a7de">
-        <source>Last step: link your phone</source>
-        <target>Dernière étape : reliez votre téléphone</target>
-      </trans-unit>
-      <trans-unit id="9f4278244573336c80544f9bae95cb67">
-        <source>Install the app</source>
-        <target>Installez l'application</target>
-      </trans-unit>
       <trans-unit id="83cf8bf4c48a89269302b30f2544c0da">
         <source>Get the Pushimo app</source>
         <target>Obtenir l'application Pushimo</target>
       </trans-unit>
-      <trans-unit id="85137257d9b856b8145241e55c77cb3a">
-        <source>Enter your User Key</source>
-        <target>Saisissez votre User Key</target>
-      </trans-unit>
-      <trans-unit id="488fc00f7ff00133fc7b34a3b512d337">
-        <source>Show my User Key</source>
-        <target>Afficher ma User Key</target>
-      </trans-unit>
       <trans-unit id="8ef55b18d7e8d48a45c62c209d35d3cb">
         <source>Send a test</source>
         <target>Envoyez un test</target>
-      </trans-unit>
-      <trans-unit id="55c3ba75776879a323dd770576a7e0af">
-        <source>Use the button at the top of this page.</source>
-        <target>Utilisez le bouton en haut de cette page.</target>
       </trans-unit>
       <trans-unit id="167a7917fcde3a424038aaab14091a10">
         <source>Notifications this month</source>
@@ -646,9 +850,9 @@
         <source>Connection</source>
         <target>Connexion</target>
       </trans-unit>
-      <trans-unit id="656a6828d7ef1bb791e42087c4b5ee6e">
-        <source>API key</source>
-        <target>Clé API</target>
+      <trans-unit id="701cf09a07905fbefcd78b9495254db1">
+        <source>Code or API key</source>
+        <target>Code ou clé API</target>
       </trans-unit>
       <trans-unit id="89bafc3fbf9775cca6f499624f9d64f0">
         <source>Stored encrypted in your shop.</source>
@@ -690,17 +894,17 @@
         <source>You log in or sign up on pushimo.com, approve this shop, and come straight back here.</source>
         <target>Vous vous connectez ou créez un compte sur pushimo.com, vous autorisez cette boutique, et vous revenez directement ici.</target>
       </trans-unit>
-      <trans-unit id="4b4810e80b48bb0d7bc917ba79ca7c84">
-        <source>Connect with an API key instead</source>
-        <target>Se connecter avec une clé API</target>
+      <trans-unit id="7602a51c6f238e7481ad6ce46d423b4c">
+        <source>Connect with a code or an API key</source>
+        <target>Se connecter avec un code ou une clé API</target>
       </trans-unit>
       <trans-unit id="49ab28040dfa07f53544970c6d147e1e">
         <source>Connect</source>
         <target>Connecter</target>
       </trans-unit>
-      <trans-unit id="0e20ee2970832e81af4c2ac0aed34bfb">
-        <source>Copy a key from your Pushimo dashboard</source>
-        <target>Copier une clé depuis votre tableau de bord Pushimo</target>
+      <trans-unit id="483287c69ff23c085e8832be2b44129f">
+        <source>Get a code in your Pushimo dashboard</source>
+        <target>Obtenir un code dans votre tableau de bord Pushimo</target>
       </trans-unit>
       <trans-unit id="4c9167a2d3958f1e41e7c058cb914912">
         <source>It is stored encrypted and never shown again.</source>
@@ -741,6 +945,322 @@
       <trans-unit id="c95619a2916f7f91406ccd4fece3680a">
         <source>Everything was delivered</source>
         <target>Tout a été délivré</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/src/Admin/ManualPush.php" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <trans-unit id="cb32c4f453aad6b1ef4b8a3b3596dcc2">
+        <source>Connect this shop to Pushimo first.</source>
+        <target>Connectez d'abord cette boutique à Pushimo.</target>
+      </trans-unit>
+      <trans-unit id="473a40e75e6eebcefe2e36874bd1f22e">
+        <source>That was a lot of pushes in a minute. Wait a moment, then try again.</source>
+        <target>Beaucoup de push en une minute. Patientez un instant, puis réessayez.</target>
+      </trans-unit>
+      <trans-unit id="4a6e399e7ec6a882e1ec630a288c3a24">
+        <source>This task is already in your TODO list, so it was not added again.</source>
+        <target>Cette tâche est déjà dans votre liste TODO : elle n'a pas été ajoutée une deuxième fois.</target>
+      </trans-unit>
+      <trans-unit id="c318d7d1427d642feb5b6178f6e1aabc">
+        <source>This page was open for too long. Please send it again.</source>
+        <target>Cette page est restée ouverte trop longtemps. Veuillez renvoyer.</target>
+      </trans-unit>
+      <trans-unit id="f65ab3fea7346f4f75cf1f779ee670a1">
+        <source>Write a title.</source>
+        <target>Écrivez un titre.</target>
+      </trans-unit>
+      <trans-unit id="5ea2e32d2df6b589c0598c75b100bc36">
+        <source>Write a source.</source>
+        <target>Écrivez une source.</target>
+      </trans-unit>
+      <trans-unit id="f31bbdd1b3e85bccd652680e16935819">
+        <source>Source</source>
+        <target>Source</target>
+      </trans-unit>
+      <trans-unit id="b78a3223503896721cca1303f776159b">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="4c2a8fe7eaf24721cc7a9f0175115bd4">
+        <source>Message</source>
+        <target>Message</target>
+      </trans-unit>
+      <trans-unit id="97e7c9a7d06eac006a28bf05467fcc8b">
+        <source>Link</source>
+        <target>Lien</target>
+      </trans-unit>
+      <trans-unit id="9ce38727cff004a058021a6c7351a74a">
+        <source>Image link</source>
+        <target>Lien de l'image</target>
+      </trans-unit>
+      <trans-unit id="92f0959405d29aef9c1845220624f57a">
+        <source>%field% is too long: %count% characters at most.</source>
+        <target>%field% : trop long, %count% caractères au maximum.</target>
+      </trans-unit>
+      <trans-unit id="bf9f574309812d544f4d2dba6651fdac">
+        <source>The link must be a full address that starts with https:// or http://.</source>
+        <target>Le lien doit être une adresse complète qui commence par https:// ou http://.</target>
+      </trans-unit>
+      <trans-unit id="0f5ef4ee296ffcd6bf69e1f389d2bca1">
+        <source>The image link must be a full address that starts with https://.</source>
+        <target>Le lien de l'image doit être une adresse complète qui commence par https://.</target>
+      </trans-unit>
+      <trans-unit id="c7adec1ced4dccd6cd5afb71822ccf45">
+        <source>One of the chosen phones is no longer linked. Choose the phones again.</source>
+        <target>L'un des téléphones choisis n'est plus associé. Choisissez à nouveau les téléphones.</target>
+      </trans-unit>
+      <trans-unit id="a436a2c1f5f744560cb4eb2aabfb11fc">
+        <source>Pushimo accepted your push, but no phone is linked yet. Install the Pushimo app and enter your User Key in it.</source>
+        <target>Pushimo a accepté votre push, mais aucun téléphone n'est encore associé. Installez l'application Pushimo et saisissez-y votre User Key.</target>
+      </trans-unit>
+      <trans-unit id="7db861b514b709a62f1c208d3956be27">
+        <source>Your task is on its way to the TODO list on 1 phone.</source>
+        <target>Votre tâche est en route vers la liste TODO sur 1 téléphone.</target>
+      </trans-unit>
+      <trans-unit id="2ff0a1aafa19e7789acd0548305ade23">
+        <source>Your push is on its way to 1 phone.</source>
+        <target>Votre push est en route vers 1 téléphone.</target>
+      </trans-unit>
+      <trans-unit id="cde44e3830529f5fca84d78b46590b34">
+        <source>Your task is on its way to the TODO list on %count% phones.</source>
+        <target>Votre tâche est en route vers la liste TODO sur %count% téléphones.</target>
+      </trans-unit>
+      <trans-unit id="a1bfffd79bcaa338ce9f45b0f7e03d68">
+        <source>Your push is on its way to %count% phones.</source>
+        <target>Votre push est en route vers %count% téléphones.</target>
+      </trans-unit>
+      <trans-unit id="ba49536cc45b3918271232d91a7d8638">
+        <source>Too many pushes in a short time. Wait a minute, then try again.</source>
+        <target>Trop de push en peu de temps. Patientez une minute, puis réessayez.</target>
+      </trans-unit>
+      <trans-unit id="a96ecd4a2e3639eac439b9a33386a021">
+        <source>Pushimo did not answer in time. Send it again: the same push is never delivered twice.</source>
+        <target>Pushimo n'a pas répondu à temps. Renvoyez-le : le même push n'arrive jamais deux fois.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_apps.tpl" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <trans-unit id="793593212c6c27fec2e1698be932be31">
+        <source>Add Pushimo to your desktop</source>
+        <target>Ajoutez Pushimo à votre ordinateur</target>
+      </trans-unit>
+      <trans-unit id="ff15618681bb38a83889adeed5f23d70">
+        <source>See your alerts in the corner of your screen, on Mac and Windows.</source>
+        <target>Voyez vos alertes dans le coin de votre écran, sur Mac et Windows.</target>
+      </trans-unit>
+      <trans-unit id="0d4cf877763796680ccddd885a872cbf">
+        <source>Get the desktop app</source>
+        <target>Obtenir l'application de bureau</target>
+      </trans-unit>
+      <trans-unit id="d3794f5ce11022bb3e92831f5f7ea0c3">
+        <source>Call the supplier</source>
+        <target>Appeler le fournisseur</target>
+      </trans-unit>
+      <trans-unit id="fbee1106cb254d0616543291e10a4534">
+        <source>Ask about the late delivery</source>
+        <target>Demander où en est la livraison</target>
+      </trans-unit>
+      <trans-unit id="0ac555447d7b43183707c77eac43c78b">
+        <source>Send push</source>
+        <target>Envoyer le push</target>
+      </trans-unit>
+      <trans-unit id="64227a28dd3e7f5a2228e4ae1eb5ee82">
+        <source>Add Pushimo to Chrome</source>
+        <target>Ajoutez Pushimo à Chrome</target>
+      </trans-unit>
+      <trans-unit id="c10b0faacf72fc2b5445a8796fbcc78e">
+        <source>Send a page, a link or a note to your phone in one click. Also works in Brave and Edge.</source>
+        <target>Envoyez une page, un lien ou une note à votre téléphone en un clic. Fonctionne aussi dans Brave et Edge.</target>
+      </trans-unit>
+      <trans-unit id="394a2ddd128b77e5f0400ff31fcd81af">
+        <source>Get the extension</source>
+        <target>Obtenir l'extension</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_connection.tpl" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <trans-unit id="9f82518d468b9fee614fcc92f76bb163">
+        <source>Shop</source>
+        <target>Boutique</target>
+      </trans-unit>
+      <trans-unit id="712bd563f4ec14a3e9f63cd426a8f515">
+        <source>Last checked</source>
+        <target>Dernière vérification</target>
+      </trans-unit>
+      <trans-unit id="7cf37d1bcfb5bc39aed23c66c5e4c892">
+        <source>Check again</source>
+        <target>Vérifier à nouveau</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_links.tpl" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <trans-unit id="7298e4abc5483d6bfd7a0ec46ba8bdd6">
+        <source>Quick links</source>
+        <target>Liens rapides</target>
+      </trans-unit>
+      <trans-unit id="e254f720d75715fe55d85a90ec03a254">
+        <source>Notification history</source>
+        <target>Historique des notifications</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_send.tpl" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <trans-unit id="cf9bb773bf9d7a523b1463c84802ef2f">
+        <source>Write a notification and send it right now. It counts as one of your notifications.</source>
+        <target>Écrivez une notification et envoyez-la tout de suite. Elle compte comme une de vos notifications.</target>
+      </trans-unit>
+      <trans-unit id="7b2f31b90fe1c2cc33a52233c1925df3">
+        <source>Queued</source>
+        <target>En file d'attente</target>
+      </trans-unit>
+      <trans-unit id="282184fb726e7ac7c01d4f92062acd48">
+        <source>Failed: not sent</source>
+        <target>Échec : non envoyé</target>
+      </trans-unit>
+      <trans-unit id="662cc76f9beb790377e6578b58a3a027">
+        <source>Your text is kept below.</source>
+        <target>Votre texte est conservé ci-dessous.</target>
+      </trans-unit>
+      <trans-unit id="c7089533c20be579ff66ed900dd0fef5">
+        <source>Groups your pushes in the app. Your last one is remembered.</source>
+        <target>Regroupe vos push dans l'application. La dernière est mémorisée.</target>
+      </trans-unit>
+      <trans-unit id="502996d9790340c5fd7b86a5b93b1c9f">
+        <source>Priority</source>
+        <target>Priorité</target>
+      </trans-unit>
+      <trans-unit id="28d0edd045e05cf5af64e35ae0c4c6ef">
+        <source>Low</source>
+        <target>Basse</target>
+      </trans-unit>
+      <trans-unit id="960b44c579bc2f6818d2daaf9e4c16f0">
+        <source>Normal</source>
+        <target>Normale</target>
+      </trans-unit>
+      <trans-unit id="655d20c1ca69519ca647684edbb2db35">
+        <source>High</source>
+        <target>Haute</target>
+      </trans-unit>
+      <trans-unit id="2aeb4f4f2a38c875cf0024046d6cb2d1">
+        <source>High stands out on the phone.</source>
+        <target>Une priorité haute ressort sur le téléphone.</target>
+      </trans-unit>
+      <trans-unit id="2a68650a9ce5cb9fab3cd38e52fa010c">
+        <source>The bold first line.</source>
+        <target>La première ligne, en gras.</target>
+      </trans-unit>
+      <trans-unit id="794088ac29c3c5c75f7427308d88c18e">
+        <source>The details, under the title.</source>
+        <target>Les détails, sous le titre.</target>
+      </trans-unit>
+      <trans-unit id="06b0ff93f0ba82b56711cc53465ee6f2">
+        <source>Opens when you tap the push.</source>
+        <target>S'ouvre quand vous touchez le push.</target>
+      </trans-unit>
+      <trans-unit id="1d71f746b87e229b157e24f844146e7e">
+        <source>A picture shown inside the push.</source>
+        <target>Une image affichée dans le push.</target>
+      </trans-unit>
+      <trans-unit id="c973ca9903bf6e6942c945f02775669f">
+        <source>Send to</source>
+        <target>Envoyer à</target>
+      </trans-unit>
+      <trans-unit id="fde2434ce2b2ee91a564200dc7f3f5c2">
+        <source>All phones</source>
+        <target>Tous les téléphones</target>
+      </trans-unit>
+      <trans-unit id="a25e6ff6f473637222ccbfcb7ab15c72">
+        <source>It also appears in Pushimo Desktop.</source>
+        <target>Il apparaît aussi dans Pushimo Desktop.</target>
+      </trans-unit>
+      <trans-unit id="835be00ade2cc63717b469af7a4239d6">
+        <source>No phone is linked yet.</source>
+        <target>Aucun téléphone n'est encore associé.</target>
+      </trans-unit>
+      <trans-unit id="369f1457e6dab15626962a090203e80e">
+        <source>Link a phone</source>
+        <target>Associer un téléphone</target>
+      </trans-unit>
+      <trans-unit id="a1a9fa29f51b842823835d0b7b728e18">
+        <source>Send as TODO</source>
+        <target>Envoyer en TODO</target>
+      </trans-unit>
+      <trans-unit id="b651efdb98a5d6bd2b3935d0c3f4a5e2">
+        <source>Required</source>
+        <target>Obligatoire</target>
+      </trans-unit>
+      <trans-unit id="d1dbd6877227d7136d342419fb5a86a0">
+        <source>What is "Send as TODO"?</source>
+        <target>Qu'est-ce que « Envoyer en TODO » ?</target>
+      </trans-unit>
+      <trans-unit id="62254005b6ed6dd86edeb2043dc062e3">
+        <source>It sends the push with the source TODO. On your phone and desktop it becomes a task that stays on top until you complete it.</source>
+        <target>Le push part avec la source TODO. Sur votre téléphone et votre ordinateur, il devient une tâche qui reste en haut jusqu'à ce que vous la terminiez.</target>
+      </trans-unit>
+      <trans-unit id="8a4c8f99613db35ae98c5cf3f94fbe50">
+        <source>Write a title, then click Send as TODO</source>
+        <target>Écrivez un titre, puis cliquez sur Envoyer en TODO</target>
+      </trans-unit>
+      <trans-unit id="8d77bbb84232246023f725c309e6ab43">
+        <source>It lands in TODO, always the first source</source>
+        <target>Il arrive dans TODO, toujours la première source</target>
+      </trans-unit>
+      <trans-unit id="f26679bfcf3b07e5bd848f99506f0821">
+        <source>Tick it when it's done</source>
+        <target>Cochez-le quand c'est fait</target>
+      </trans-unit>
+      <trans-unit id="a5722dace452a6b018ef8b8a7329100e">
+        <source>Reply to Sarah about her refund</source>
+        <target>Répondre à Sarah pour son remboursement</target>
+      </trans-unit>
+      <trans-unit id="0642dbfd8d4af261180460ea60022c4b">
+        <source>Send the logo to the printer</source>
+        <target>Envoyer le logo à l'imprimeur</target>
+      </trans-unit>
+      <trans-unit id="d1a00a3c7502f3ebe9ebf7a2fd67281f">
+        <source>A phone lock screen showing your push while you write it.</source>
+        <target>L'écran verrouillé d'un téléphone affiche votre push pendant que vous l'écrivez.</target>
+      </trans-unit>
+      <trans-unit id="273324ccef0b112ea366981970f67155">
+        <source>Your title</source>
+        <target>Votre titre</target>
+      </trans-unit>
+      <trans-unit id="cfe1b4b75fb8dc152b124f9305835a11">
+        <source>Your message</source>
+        <target>Votre message</target>
+      </trans-unit>
+      <trans-unit id="649fe367bdb82f8e6313a44531aec4b3">
+        <source>How it looks on your phone</source>
+        <target>L'aperçu sur votre téléphone</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="modules/pushimo/views/templates/admin/_setup.tpl" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <trans-unit id="5320aad7b0813decbe2dd2a698db7911">
+        <source>Finish setting up</source>
+        <target>Terminer la configuration</target>
+      </trans-unit>
+      <trans-unit id="cf938dc1dfba206fce0a4e7eda0534a1">
+        <source>Shop connected to Pushimo</source>
+        <target>Boutique connectée à Pushimo</target>
+      </trans-unit>
+      <trans-unit id="e3f9410ec0251514362d7a221f5462bc">
+        <source>Phone linked in the Pushimo app</source>
+        <target>Téléphone associé dans l'application Pushimo</target>
+      </trans-unit>
+      <trans-unit id="62115fa7425f43e22e86715dabfdc811">
+        <source>Get your User Key</source>
+        <target>Obtenir votre User Key</target>
+      </trans-unit>
+      <trans-unit id="ab96d28a77a26ba6a6b2cb970a8d2f0c">
+        <source>Test notification sent</source>
+        <target>Notification de test envoyée</target>
       </trans-unit>
     </body>
   </file>

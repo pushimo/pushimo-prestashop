@@ -38,19 +38,23 @@ final class View
         $history = $this->history('all', 1);
 
         return $this->status() + [
-            'links' => array_map([Config::class, 'link'], array_combine($names = ['keys', 'dashboard', 'user_key', 'app', 'docs', 'pricing', 'support'], $names)),
+            'links' => array_map([Config::class, 'link'], array_combine($names = ['code', 'keys', 'dashboard', 'user_key', 'app', 'docs', 'pricing', 'support', 'desktop', 'chrome'], $names)),
             'sections' => $this->sections($settings),
+            'health' => $this->health(),
             'options' => $settings->all(),
             'statuses' => $this->statuses($settings),
             'devices' => $this->devices($settings),
             'hours' => $this->hours(),
             'currency' => (new \Currency((int) \Configuration::get('PS_CURRENCY_DEFAULT')))->iso_code,
             'shop_name' => (string) \Configuration::get('PS_SHOP_NAME'),
+            'shop_host' => (string) parse_url((string) $context->shop->getBaseURL(true), PHP_URL_HOST),
             'shop_scope' => \Shop::isFeatureActive() ? $this->scope() : '',
             'history' => $history,
             'recent' => \array_slice($history['rows'], 0, 5),
             'cron_url' => $context->link->getModuleLink('pushimo', 'cron', ['token' => (string) \Configuration::getGlobalValue(Config::TOKEN)], true),
             'version' => $this->module->version,
+            'push' => $this->push(),
+            'setup' => $this->setup($history['rows']),
         ];
     }
 
@@ -71,13 +75,14 @@ final class View
             'pause_text' => $pause === null ? '' : $this->error($pause),
             'key_hint' => $this->connection->hint(),
             'account' => $account,
+            'checked' => empty($account['checked']) ? '' : \Tools::displayDate(date('Y-m-d H:i:s', (int) $account['checked']), true),
             'limit' => $limit,
             'used' => $used,
             'percent' => $limit > 0 ? min(100, (int) round($used * 100 / $limit)) : 0,
             'reset' => empty($account['reset']) ? '' : \Tools::displayDate(date('Y-m-d H:i:s', (int) $account['reset'])),
             'phones' => \count(array_filter($devices, static fn (array $d): bool => !empty($d['on']))),
             // Right after setup the owner links a phone and comes back: look again soon.
-            'stale' => $readable && time() - (int) ($account['checked'] ?? 0) > ($devices ? 600 : 10),
+            'stale' => $readable && (time() - (int) ($account['checked'] ?? 0) > ($devices ? 600 : 10) || $this->healthIsStale()),
             'events_on' => (new Settings())->countOn(),
         ];
     }
@@ -94,8 +99,8 @@ final class View
             $rows[] = [
                 'id' => (int) $row['id_notification'],
                 'title' => (string) $row['title'],
-                'icon' => Catalog::EVENTS[$row['event']]['icon'] ?? 'bell',
-                'event' => $labels[$row['event']]['label'] ?? $this->t('Test notification'),
+                'icon' => Catalog::EVENTS[$row['event']]['icon'] ?? ($row['event'] === ManualPush::EVENT ? 'send' : 'bell'),
+                'event' => $labels[$row['event']]['label'] ?? ($row['event'] === ManualPush::EVENT ? $this->t('Send a push') : $this->t('Test notification')),
                 'status' => $waiting ? 'waiting' : (string) $row['status'],
                 'detail' => $this->detail($row, $waiting),
                 'date' => \Tools::displayDate(date('Y-m-d H:i:s', (int) $row['created_at']), true),
@@ -116,13 +121,20 @@ final class View
             'unreadable' => $this->t('The saved key cannot be read, often because the shop was moved to another server. Connect again. Your settings are kept.'),
             'account_suspended', 'suspended' => $this->t('This Pushimo account is locked. Please contact Pushimo support.'),
             'quota_exceeded', 'quota' => $this->t('You have reached the monthly limit of your Pushimo plan. Notifications start again when it resets, or right after an upgrade.'),
-            'api_key_limit_reached' => $this->t('Your Pushimo plan has no free API key left. Delete an old key in your Pushimo dashboard, then connect again.'),
+            'activation_limit_reached' => $this->t('Your Pushimo plan has no website left. Upgrade it, or disconnect another website in your Pushimo dashboard, then connect again.'),
             'access_denied' => $this->t('The connection was canceled. Nothing was changed.'),
             'invalid_code', 'invalid_token' => $this->t('This connection request has expired. Please click Connect to Pushimo again.'),
+            'bad_code' => $this->t('This code has expired, was already used or belongs to another address. Get a new one in your Pushimo dashboard, under Sites & shops.'),
             'rate_limited' => $this->t('Too many attempts. Please wait a minute and try again.'),
             'timeout', 'connection_error' => $this->t('Your server could not reach Pushimo. Check its internet connection or firewall and try again.'),
             'shared_key' => $this->t('This shop uses the connection of all your shops. Choose "All shops" at the top of the page to disconnect.'),
+            'event_not_in_plan' => $this->t('Website Health Check needs a paid website plan.'),
+            'reconnect_required' => $this->t('Connect this shop again to use Website Health Check. Your settings are kept.'),
+            'monitoring_unavailable' => $this->t('Website Health Check works for live shops with a public address only.'),
+            'other_address' => $this->t('This shop shares the connection of another address. Connect it on its own to use Website Health Check.'),
             'not_connected' => $this->t('This shop was not connected.'),
+            'todo_full' => $this->t('Your TODO list is full. Complete some tasks on your phone, then send it again.'),
+            'conflict' => $this->t('This push is already being sent. Wait a moment before you try again.'),
             'too_old' => $this->t('Not sent within 24 hours.'),
             default => $this->t('Pushimo could not complete the request (%code%). Please try again.', ['%code%' => $code]),
         };
@@ -131,6 +143,125 @@ final class View
     public function t(string $id, array $parameters = []): string
     {
         return $this->module->translate($id, $parameters);
+    }
+
+    /** @return array<string, mixed> the empty form of "Send a push" */
+    private function push(): array
+    {
+        $context = \Context::getContext();
+
+        return [
+            'id' => ManualPush::newId(),
+            'source' => ManualPush::lastSource((int) $context->shop->id, (int) $context->employee->id),
+            'phones' => (new ManualPush($this, $this->connection))->phones(),
+            'max' => ManualPush::MAX,
+        ];
+    }
+
+    /**
+     * "Finish setting up": what is done and what is left. Empty when everything is done.
+     *
+     * @param list<array<string, mixed>> $rows the newest notifications
+     *
+     * @return list<array{done: bool, name: string}>
+     */
+    private function setup(array $rows): array
+    {
+        $steps = [
+            ['done' => true, 'name' => 'connected'],
+            ['done' => array_filter($this->connection->account()['devices'] ?? [], static fn (array $d): bool => !empty($d['on'])) !== [], 'name' => 'phone'],
+            ['done' => (new Settings())->countOn() > 0, 'name' => 'alerts'],
+            ['done' => \in_array('sent', array_column($rows, 'status'), true), 'name' => 'test'],
+        ];
+
+        return \in_array(false, array_column($steps, 'done'), true) ? $steps : [];
+    }
+
+    /**
+     * The Website Health Check card.
+     *
+     * @return array<string, mixed>
+     */
+    private function health(): array
+    {
+        $health = $this->connection->health();
+        $now = $health['monitoring'] ?? [];
+        $ready = !empty($health['available']);
+        $reason = (string) ($health['reason'] ?? '');
+        $on = $ready && !empty($now['enabled']);
+        $state = $on ? (string) $now['state'] : 'idle';
+        $since = $state === 'down' ? (int) strtotime((string) ($now['down_since'] ?? '')) : 0;
+
+        return [
+            'locked' => $reason === 'plan',
+            'ready' => $ready,
+            'reconnect' => $reason === 'reconnect',
+            'note' => match ($reason) {
+                'reconnect' => $this->error('reconnect_required'),
+                'address' => $this->error('monitoring_unavailable'),
+                default => '',
+            },
+            'on' => $on,
+            'state' => $state,
+            'status' => match ($state) {
+                'up' => $this->t('Online'),
+                'down' => $this->t('Down'),
+                'unknown' => $this->t('First check pending'),
+                default => $reason === 'plan' ? $this->t('Not monitored') : $this->t('Monitoring off'),
+            },
+            // Not the time of the last check: this copy can be some minutes old, which would look like a missed check.
+            'ms' => $state === 'up' ? (int) ($now['response_ms'] ?? 0) : 0,
+            'down_for' => $since > 0 ? $this->duration(time() - $since) : '',
+            'checks' => [
+                $this->expiry('ssl', 'lock', $ready ? $now : [], 14) + [
+                    'title' => $this->t('SSL certificate expiry'),
+                    'text' => $this->t('A reminder 14, 7, 3 and 1 days before your SSL certificate expires, so customers never see a security warning.'),
+                ],
+                $this->expiry('domain', 'globe', $ready ? $now : [], 30) + [
+                    'title' => $this->t('Domain name expiry'),
+                    'text' => $this->t('A reminder 30, 14, 7 and 1 days before your domain name expires.'),
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * SSL certificate or domain name: switch and days left.
+     *
+     * @param array<string, mixed> $now
+     *
+     * @return array{key: string, icon: string, on: bool, tone: string, info: string, name: string}
+     */
+    private function expiry(string $key, string $icon, array $now, int $soon): array
+    {
+        $check = $now[$key] ?? [];
+        $days = $check['days_left'] ?? null;
+        $date = empty($check['expires_at']) ? '' : \Tools::displayDate(date('Y-m-d H:i:s', (int) strtotime((string) $check['expires_at'])));
+        [$tone, $info] = match (true) {
+            empty($check['enabled']) => ['', ''],
+            ($check['status'] ?? '') === 'unsupported' => ['', $this->t('The registry of this domain does not publish its expiry date.')],
+            $days === null => ['', $this->t('First check pending')],
+            $days < 0 => ['down', $this->t('Expired on %date%', ['%date%' => $date])],
+            default => [$days <= $soon ? 'unknown' : 'up', $this->t('Days left: %count% · %date%', ['%count%' => (int) $days, '%date%' => $date])],
+        };
+
+        return ['key' => $key, 'icon' => $icon, 'on' => !empty($check['enabled']), 'tone' => $tone, 'info' => $info, 'name' => $tone === '' ? '' : (string) ($check['name'] ?? '')];
+    }
+
+    /** A check that waits for its first result is looked at again after a minute. */
+    private function healthIsStale(): bool
+    {
+        $health = $this->connection->health();
+        $waiting = !empty($health['monitoring']['enabled']) && ($health['monitoring']['state'] ?? '') === 'unknown';
+
+        return time() - (int) ($health['checked'] ?? 0) > ($waiting ? 60 : 600);
+    }
+
+    private function duration(int $seconds): string
+    {
+        return $seconds < 7200
+            ? $this->t('%count% min', ['%count%' => max(1, intdiv($seconds, 60))])
+            : $this->t('%count% h', ['%count%' => intdiv($seconds, 3600)]);
     }
 
     /** @return array<string, array{label: string, text: string}> */

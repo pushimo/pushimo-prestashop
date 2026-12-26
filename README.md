@@ -30,7 +30,7 @@ Click **Connect to Pushimo**. Log in or sign up on pushimo.com, click **Connect 
 
 If your phone is not linked yet, the module shows the three steps to do it.
 
-You can also paste an API key from your [Pushimo dashboard](https://pushimo.com/dashboard/?tab=keys): open **Connect with an API key instead**.
+You can also connect with a one-time code from your [Pushimo dashboard](https://pushimo.com/dashboard/?tab=sites) or with an API key: open **Connect with a code or an API key**.
 
 Then click **Send test notification**. Your phone rings.
 
@@ -56,6 +56,10 @@ Open **Notifications**. Every switch is saved at once.
 
 In **Settings** you choose which devices receive them, set quiet hours, and decide if customer names are shown. They are hidden at first.
 
+### Website Health Check
+
+With a paid [website plan](https://pushimo.com/pricing/#wordpress-plans), Pushimo opens your shop from outside every 5 minutes. You get an alert when it goes down and another when it is back, plus reminders before your SSL certificate and domain name expire. These alerts are not counted in your monthly notifications. Turn it on at the top of **Notifications**.
+
 ## Good to know
 
 - **Your customers never wait.** The order page is sent first, the notification after it.
@@ -64,6 +68,7 @@ In **Settings** you choose which devices receive them, set quiet hours, and deci
 - **Bulk changes are grouped.** Change 200 orders at once and you get 5 alerts and one summary, not 200. New orders are never grouped.
 - **If Pushimo cannot be reached**, the module tries again for up to 24 hours. **History** shows what was sent and lets you send a failed alert again.
 - **Multistore** works: choose a shop at the top of the page to give it its own settings or its own account.
+- **Send a push:** write your own notification in the module, choose the phones and send it, or send it as a TODO that stays on top until you complete it.
 - **Languages:** English, French, Spanish, Italian and German.
 
 ## Privacy and security

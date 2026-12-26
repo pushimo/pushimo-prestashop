@@ -18,7 +18,7 @@ if (!defined('_PS_VERSION_')) {
 /** Names of the stored values and addresses used by the module. */
 final class Config
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.1.0';
 
     // Per shop: follow the multistore context.
     public const API_KEY = 'PUSHIMO_API_KEY';
@@ -34,18 +34,23 @@ final class Config
 
     public const SUMMARY_DAY = 'PUSHIMO_SUMMARY_DAY';
     public const CONNECT = 'PUSHIMO_CONNECT';
+    /** The source each employee used last on "Send a push". */
+    public const SOURCES = 'PUSHIMO_SOURCES';
 
-    public const ALL = [self::API_KEY, self::ORIGIN, self::EVENTS, self::OPTIONS, self::ACCOUNTS, self::NEXT_RUN, self::TOKEN, self::UUID, self::SUMMARY_DAY, self::CONNECT];
+    public const ALL = [self::API_KEY, self::ORIGIN, self::EVENTS, self::OPTIONS, self::ACCOUNTS, self::NEXT_RUN, self::TOKEN, self::UUID, self::SUMMARY_DAY, self::CONNECT, self::SOURCES];
 
     private const LINKS = [
         'connect' => '/connect-site/',
+        'code' => '/dashboard/?tab=sites#connect-code',
         'keys' => '/dashboard/?tab=keys',
         'dashboard' => '/dashboard/',
         'user_key' => '/generate-key/',
         'app' => '/app/',
         'docs' => '/docs/',
-        'pricing' => '/pricing/',
+        'pricing' => '/pricing/#wordpress-plans',
         'support' => '/contact/',
+        'desktop' => '/desktop/',
+        'chrome' => '/chrome-extension/',
     ];
 
     public static function link(string $name): string

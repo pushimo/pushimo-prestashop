@@ -1,6 +1,7 @@
 <nav class="pu-tabs" role="tablist" aria-label="Pushimo">
   <button type="button" role="tab" id="pu-t-overview" aria-controls="pu-p-overview" aria-selected="true" data-pu-tab="overview">{l s='Overview' d='Modules.Pushimo.Admin'}</button>
-  <button type="button" role="tab" id="pu-t-notifications" aria-controls="pu-p-notifications" aria-selected="false" tabindex="-1" data-pu-tab="notifications">{l s='Notifications' d='Modules.Pushimo.Admin'}</button>
+  <button type="button" role="tab" id="pu-t-notifications" aria-controls="pu-p-notifications" aria-selected="false" tabindex="-1" data-pu-tab="notifications"><svg class="pu-i" aria-hidden="true"><use href="#pu-zap"/></svg>{l s='Notifications' d='Modules.Pushimo.Admin'}</button>
+  <button type="button" role="tab" id="pu-t-send" aria-controls="pu-p-send" aria-selected="false" tabindex="-1" data-pu-tab="send">{l s='Send a push' d='Modules.Pushimo.Admin'}</button>
   <button type="button" role="tab" id="pu-t-settings" aria-controls="pu-p-settings" aria-selected="false" tabindex="-1" data-pu-tab="settings">{l s='Settings' d='Modules.Pushimo.Admin'}</button>
   <button type="button" role="tab" id="pu-t-history" aria-controls="pu-p-history" aria-selected="false" tabindex="-1" data-pu-tab="history">{l s='History' d='Modules.Pushimo.Admin'}</button>
 </nav>
@@ -8,18 +9,31 @@
 <section class="pu-panel" role="tabpanel" id="pu-p-overview" aria-labelledby="pu-t-overview">
   <div data-pu-part="status">{include file="./_status.tpl"}</div>
   <div class="pu-cols">
-    <div class="pu-card">
-      <div class="pu-card__head">
-        <h3>{l s='Latest notifications' d='Modules.Pushimo.Admin'}</h3>
-        <button type="button" class="pu-text" data-pu-go="history">{l s='See all' d='Modules.Pushimo.Admin'}</button>
+    <div class="pu-main">
+      <div data-pu-part="setup">{include file="./_setup.tpl"}</div>
+      {include file="./_apps.tpl"}
+      <div class="pu-pair">
+        {include file="./_links.tpl"}
+        <div data-pu-part="connection">{include file="./_connection.tpl"}</div>
       </div>
-      <div data-pu-part="recent">{include file="./_recent.tpl"}</div>
+      <div class="pu-card">
+        <div class="pu-card__head">
+          <h3>{l s='Latest notifications' d='Modules.Pushimo.Admin'}</h3>
+          <button type="button" class="pu-text" data-pu-go="history">{l s='See all' d='Modules.Pushimo.Admin'}</button>
+        </div>
+        <div data-pu-part="recent">{include file="./_recent.tpl"}</div>
+      </div>
     </div>
     <div class="pu-card pu-card--phone">{include file="./_phone.tpl"}</div>
   </div>
 </section>
 
+<section class="pu-panel" role="tabpanel" id="pu-p-send" aria-labelledby="pu-t-send" hidden>
+  {include file="./_send.tpl"}
+</section>
+
 <section class="pu-panel" role="tabpanel" id="pu-p-notifications" aria-labelledby="pu-t-notifications" hidden>
+  <div data-pu-part="health">{include file="./_health.tpl"}</div>
   <form data-pu-form="options">
   {foreach from=$pushimo.sections item=section}
     <div class="pu-card pu-card--list">
